@@ -7,7 +7,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 
 from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
-                      read_csv, run_r)
+                      read_csv, require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-compare")
 
@@ -47,11 +47,10 @@ def compare_clusters(
     check_cutoffs(pvalue_cutoff, qvalue_cutoff)
     if fun not in ALLOWED_FUN:
         raise ToolError(f"fun must be one of {sorted(ALLOWED_FUN)}")
-    if not Path(clusters_path).expanduser().is_file():
-        raise ToolError(f"clusters file not found: {clusters_path}")
+    require_input_file(clusters_path, "clusters file")
     for label, path in (("term2gene", term2gene_path), ("term2name", term2name_path)):
-        if path is not None and not Path(path).expanduser().is_file():
-            raise ToolError(f"{label} file not found: {path}")
+        if path is not None:
+            require_input_file(path, f"{label} file")
     if fun == "enricher" and term2gene_path is None:
         raise ToolError("fun = 'enricher' requires term2gene_path")
     payload = run_r("compare_clusters.R", None, {

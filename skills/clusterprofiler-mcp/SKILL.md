@@ -58,3 +58,8 @@ Never jump directly from an enrichment table to causal claims. Follow the four g
 - **Library isolation**: Never add `r-extra2` (DOSE 4.7.4) to global `R_LIBS` — it breaks `clusterProfiler` 4.21.6. `knowledge_sources.R` runs in an isolated R subprocess automatically.
 - **LLM degradation honesty**: When an LLM endpoint is unreachable, `interpret_*` returns `llm_unavailable: true` and `schema: "deterministic_*"`. Report the outage verbatim; never fabricate biological narrative.
 - **Preflight health check**: Run `python3 work/doctor.py` when setting up a new machine or diagnosing missing R libraries.
+- **Compute-decoupled / Stateless modes**:
+  - `P2A_EXECUTOR=user` (+ `P2A_AUTO_DISCOVER=1`): reuse the user's existing R installation without restoring the 680 MB `renv` library, auto-mounting whichever tiers are installed.
+  - `P2A_EXECUTOR=conda|docker|ssh`: offload R execution to a user conda env (`P2A_CONDA_ENV`), container (`P2A_DOCKER_IMAGE`), or SSH cluster (`P2A_SSH_HOST`).
+  - `P2A_EXECUTOR=plan` (+ `P2A_TRANSPORT=streamable-http` + `P2A_STATELESS_HTTP=1`): zero-compute stateless control plane; validates parameters and returns a runnable R execution plan (`mode: "plan"`, `executed: false`) for the user's agent to execute locally.
+  - `P2A_STATELESS_ARTIFACTS=1`: inlines generated PNGs (base64) and text artifacts into the tool response and deletes per-call temp directories immediately.

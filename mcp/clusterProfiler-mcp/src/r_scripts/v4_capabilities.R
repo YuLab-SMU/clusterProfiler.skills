@@ -15,8 +15,10 @@ activate_runtime()
 
 root <- dirname(dirname(script_dir))
 extra3 <- Sys.getenv("P2A_EXTRA3_LIB", unset = "")
-if (!nzchar(extra3)) extra3 <- file.path(root, "r-extra3/library")
-if (dir.exists(extra3)) .libPaths(c(extra3, .libPaths()))
+if (!nzchar(extra3) && !identical(tolower(Sys.getenv("P2A_R_MODE", unset = "")), "user")) {
+    extra3 <- file.path(root, "r-extra3/library")
+}
+if (nzchar(extra3) && dir.exists(extra3)) .libPaths(c(extra3, .libPaths()))
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 

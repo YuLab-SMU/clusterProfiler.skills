@@ -13,8 +13,10 @@ activate_runtime()
 ## stable runtime can use it without ever seeing the devel clusterProfiler.
 root <- dirname(dirname(script_dir))
 extras <- Sys.getenv("P2A_EXTRAS_LIB", unset = "")
-if (!nzchar(extras)) extras <- file.path(root, "r-extras", "library")
-if (dir.exists(extras)) .libPaths(c(extras, .libPaths()))
+if (!nzchar(extras) && !identical(tolower(Sys.getenv("P2A_R_MODE", unset = "")), "user")) {
+    extras <- file.path(root, "r-extras", "library")
+}
+if (nzchar(extras) && dir.exists(extras)) .libPaths(c(extras, .libPaths()))
 
 suppressPackageStartupMessages({
     library(clusterProfiler)

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, read_csv, run_r
+from _runtime import ToolError, abs_path, read_csv, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-devel-mechanism")
 
@@ -36,10 +36,9 @@ def mechanism_preflight(
     Requires P2A_DEVEL_RUNTIME=1 and P2A_R_LIBRARY pointing at the devel
     library; on the stable 4.18.2 runtime the upstream function does not exist.
     """
-    if not Path(pathways_path).expanduser().is_file():
-        raise ToolError(f"pathways file not found: {pathways_path}")
-    if ranked_path is not None and not Path(ranked_path).expanduser().is_file():
-        raise ToolError(f"ranked file not found: {ranked_path}")
+    require_input_file(pathways_path, "pathways file")
+    if ranked_path is not None:
+        require_input_file(ranked_path, "ranked file")
     for name, value in (("min_up", min_up), ("min_members", min_members),
                         ("min_cell_lines", min_cell_lines),
                         ("min_background", min_background)):

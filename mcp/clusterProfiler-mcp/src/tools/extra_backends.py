@@ -11,7 +11,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 
 from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
-                      read_csv, run_r)
+                      read_csv, require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-backends")
 
@@ -32,9 +32,7 @@ def _result(payload: dict, tag: str) -> dict:
 
 
 def _ranked(path: str) -> str:
-    if not Path(path).expanduser().is_file():
-        raise ToolError(f"ranked list file not found: {path}")
-    return abs_path(path)
+    return require_input_file(path, "ranked list file")
 
 
 @mcp.tool

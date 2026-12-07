@@ -12,7 +12,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 
 from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
-                      cleanup, read_csv, run_r)
+                      cleanup, read_csv, require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-ora")
 
@@ -148,10 +148,9 @@ def enrich_custom_sets(
         raise ToolError("gene must contain at least one identifier")
     check_sizes(min_gs_size, max_gs_size)
     check_cutoffs(pvalue_cutoff, qvalue_cutoff)
-    if not Path(term2gene_path).expanduser().is_file():
-        raise ToolError(f"term2gene file not found: {term2gene_path}")
-    if term2name_path is not None and not Path(term2name_path).expanduser().is_file():
-        raise ToolError(f"term2name file not found: {term2name_path}")
+    require_input_file(term2gene_path, "term2gene file")
+    if term2name_path is not None:
+        require_input_file(term2name_path, "term2name file")
     payload = run_r("enrichment_ora.R", "enricher", {
         "gene": list(gene), "term2gene": abs_path(term2gene_path),
         "term2name": abs_path(term2name_path) if term2name_path is not None else None,

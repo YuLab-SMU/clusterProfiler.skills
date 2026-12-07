@@ -12,7 +12,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 
 from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
-                      read_csv, run_r)
+                      read_csv, require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-devel-network")
 
@@ -21,8 +21,7 @@ def _validate(gene_list_path: str, network_path: str, mode: str, p: float,
               min_gs_size: int, max_gs_size: int, pvalue_cutoff: float,
               n_perm: int) -> None:
     for label, path in (("gene_list", gene_list_path), ("network", network_path)):
-        if not Path(path).expanduser().is_file():
-            raise ToolError(f"{label} file not found: {path}")
+        require_input_file(path, f"{label} file")
     if mode not in {"evidence", "signed"}:
         raise ToolError("mode must be 'evidence' or 'signed'")
     if not 0.0 < p <= 1.0:

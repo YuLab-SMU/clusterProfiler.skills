@@ -17,7 +17,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, read_csv, run_r
+from _runtime import ToolError, abs_path, read_csv, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-devel-knowledge")
 
@@ -91,8 +91,7 @@ def gse_do(
 
     `seed` is forwarded to the upstream permutation test and reported back.
     """
-    if not Path(ranked_path).expanduser().is_file():
-        raise ToolError(f"ranked file not found: {ranked_path}")
+    require_input_file(ranked_path, "ranked file")
     spec = _base({
         "ranked_path": abs_path(ranked_path), "pvalueCutoff": pvalue_cutoff,
         "pAdjustMethod": p_adjust_method, "seed": seed,
@@ -149,8 +148,7 @@ def gse_mesh(
     See `enrich_mesh` for how the MeSHDb sqlite is located. `database` defaults
     to `gendoo`; `category="ALL"` expands to all 16 MeSH categories.
     """
-    if not Path(ranked_path).expanduser().is_file():
-        raise ToolError(f"ranked file not found: {ranked_path}")
+    require_input_file(ranked_path, "ranked file")
     spec = _base({
         "ranked_path": abs_path(ranked_path), "mesh_db": mesh_db,
         "database": database, "category": category,

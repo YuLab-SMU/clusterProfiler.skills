@@ -66,13 +66,36 @@ your own `renv` library path and point `P2A_R_LIBRARY` at it instead.
 ## Start the server
 
 ```bash
-.venv/bin/python src/project_mcp.py        # stdio transport
+# Default: stdio + pinned renv (18 tools)
+.venv/bin/python src/project_mcp.py
+
+# Bring-Your-Own-R: reuse user's existing R environment and auto-mount available tiers
+P2A_EXECUTOR=user P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+
+# Conda / Docker / SSH remote user compute
+P2A_EXECUTOR=conda P2A_CONDA_ENV=bioinfo P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+P2A_EXECUTOR=docker P2A_DOCKER_IMAGE=bioconductor/clusterprofiler:latest .venv/bin/python src/project_mcp.py
+P2A_EXECUTOR=ssh P2A_SSH_HOST=user@hpc-node .venv/bin/python src/project_mcp.py
+
+# Stateless Streamable HTTP (live execution + inline PNG/CSV + zero temp dir leaks)
+P2A_TRANSPORT=streamable-http P2A_STATELESS_HTTP=1 P2A_STATELESS_ARTIFACTS=1 \
+  P2A_EXECUTOR=user P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+
+# Zero-compute stateless HTTP control plane (no R installed on server; validates + emits runnable plans)
+P2A_TRANSPORT=streamable-http P2A_STATELESS_HTTP=1 P2A_EXECUTOR=plan P2A_ALL_TOOLS=1 \
+  .venv/bin/python src/project_mcp.py
 ```
 
 Environment variables (all optional):
 
 | Variable | Meaning |
 | --- | --- |
+| `P2A_EXECUTOR` | Execution backend: `renv` (default pinned library), `user` (Bring-Your-Own-R, skips renv), `conda` (`P2A_CONDA_ENV`), `docker` (`P2A_DOCKER_IMAGE`), `ssh` (`P2A_SSH_HOST`), or `plan` (zero-compute stateless plan) |
+| `P2A_AUTO_DISCOVER` | `1` probes the configured R environment at startup and automatically mounts available optional tiers |
+| `P2A_ALL_TOOLS` | `1` mounts all 62 tools without probing (useful with `P2A_EXECUTOR=plan`) |
+| `P2A_TRANSPORT` | `stdio` (default) or `streamable-http` (ASGI factory also exposed at `project_mcp:create_http_app`) |
+| `P2A_STATELESS_HTTP` | `1` (default for HTTP) enables FastMCP `stateless_http=True` with JSON responses (`P2A_HOST`, `P2A_PORT`, `P2A_HTTP_PATH`) |
+| `P2A_STATELESS_ARTIFACTS` | `1` inlines generated PNGs (base64) and text tables (up to `P2A_INLINE_MAX_BYTES`, default 512 KB) and deletes per-call temp directories immediately |
 | `P2A_RSCRIPT` | `Rscript` executable to use (default: first on `PATH`) |
 | `P2A_R_LIBRARY` | absolute R library to put first on `.libPaths()` (clean/relocated runtimes) |
 | `P2A_R_PROJECT` | renv project root; defaults to the package's own `r-runtime/` |

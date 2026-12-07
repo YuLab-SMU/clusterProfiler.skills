@@ -14,7 +14,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, read_csv, run_r
+from _runtime import ToolError, abs_path, read_csv, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-devel-interpret")
 
@@ -61,8 +61,7 @@ def interpret_enrichment(
     were an interpretation. The response records model, provider, endpoint,
     input size and generation time.
     """
-    if not Path(pathways_path).expanduser().is_file():
-        raise ToolError(f"pathways file not found: {pathways_path}")
+    require_input_file(pathways_path, "pathways file")
     ## The upstream schema is much larger and reasoning models need a longer
     ## budget; pick mode-appropriate defaults unless the caller overrode them.
     if max_tokens is None:
@@ -149,10 +148,9 @@ def interpret_with_prior(
     response records model, provider, endpoint, input/prior row counts and
     generation time.
     """
-    if not Path(pathways_path).expanduser().is_file():
-        raise ToolError(f"pathways file not found: {pathways_path}")
-    if prior_path and not Path(prior_path).expanduser().is_file():
-        raise ToolError(f"prior file not found: {prior_path}")
+    require_input_file(pathways_path, "pathways file")
+    if prior_path:
+        require_input_file(prior_path, "prior file")
     if not prior_path and not (prior and prior.strip()):
         raise ToolError("supply prior_path or prior text")
     if max_tokens is None:

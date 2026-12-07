@@ -7,7 +7,7 @@ from pathlib import Path
 from fastmcp import FastMCP
 
 from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
-                      read_csv, run_r)
+                      read_csv, require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-gsea")
 
@@ -15,11 +15,7 @@ PREVIEW_ROWS = 25
 
 
 def _check_ranked(path: str) -> str:
-    p = Path(path).expanduser()
-    if not p.is_file():
-        raise ToolError(f"ranked list file not found: {path}")
-    # The R dispatcher runs with cwd=src, so hand it an absolute path.
-    return abs_path(path)
+    return require_input_file(path, "ranked list file")
 
 
 def _result(payload: dict, tag: str) -> dict:

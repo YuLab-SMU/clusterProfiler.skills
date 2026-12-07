@@ -16,7 +16,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, read_csv, run_r
+from _runtime import ToolError, abs_path, read_csv, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-devel-extra")
 
@@ -51,10 +51,7 @@ def _result(payload: dict, extra: dict | None = None) -> dict:
 
 
 def _need_file(path: str, label: str) -> str:
-    p = abs_path(path)
-    if not Path(p).is_file():
-        raise ToolError(f"{label} not found: {p}")
-    return p
+    return require_input_file(path, label)
 
 
 @mcp.tool

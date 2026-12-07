@@ -10,6 +10,16 @@ normalize_path <- function(p) {
 }
 
 activate_runtime <- function() {
+    ## 0. Bring-Your-Own-R mode (P2A_R_MODE=user): use the caller's R libraries
+    ## directly and skip the bundled r-runtime/renv library.
+    if (identical(tolower(Sys.getenv("P2A_R_MODE", unset = "")), "user")) {
+        lib <- normalize_path(Sys.getenv("P2A_R_LIBRARY", unset = ""))
+        if (nzchar(lib) && dir.exists(lib)) {
+            .libPaths(c(lib, .libPaths()))
+        }
+        return(invisible(TRUE))
+    }
+
     ## 1. explicit library override (used by clean-runtime validation)
     lib <- normalize_path(Sys.getenv("P2A_R_LIBRARY", unset = ""))
     if (nzchar(lib) && dir.exists(lib)) {

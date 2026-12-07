@@ -25,9 +25,10 @@ fail <- function(message) {
 as_chr <- function(x) { v <- unlist(x, use.names = FALSE); as.character(v) }
 abs_path <- function(p) normalizePath(as.character(p), mustWork = FALSE)
 
+user_mode <- identical(tolower(Sys.getenv("P2A_R_MODE", unset = "")), "user")
 extra2 <- Sys.getenv("P2A_EXTRA2_LIB", unset = "")
-if (!nzchar(extra2)) extra2 <- file.path(root, "r-extra2/library")
-if (!dir.exists(extra2)) fail(paste0(
+if (!user_mode && !nzchar(extra2)) extra2 <- file.path(root, "r-extra2/library")
+if (!user_mode && !dir.exists(extra2)) fail(paste0(
     "isolated knowledge-source library not found: ", extra2,
     " — run work/install-knowledge-sources.R and work/install-bioc-annotation-deps.R first (or set P2A_EXTRA2_LIB)"))
 
@@ -39,13 +40,20 @@ find_renv_lib <- function(proj_root) {
     if (length(hits)) hits[[1]] else character(0)
 }
 
-devel_lib <- Sys.getenv("P2A_DEVEL_LIB", unset = file.path(root, "r-runtime-devel/library"))
-extras_lib <- Sys.getenv("P2A_EXTRAS_LIB", unset = file.path(root, "r-extras/library"))
-explicit_lib <- Sys.getenv("P2A_R_LIBRARY", unset = "")
-renv_lib <- find_renv_lib(root)
-cand_libs <- c(extra2, devel_lib, extras_lib, explicit_lib, renv_lib)
-cand_libs <- unique(cand_libs[nzchar(cand_libs) & dir.exists(cand_libs)])
-.libPaths(c(cand_libs, .libPaths()))
+if (user_mode) {
+    explicit_lib <- Sys.getenv("P2A_R_LIBRARY", unset = "")
+    cand_libs <- c(extra2, explicit_lib)
+    cand_libs <- unique(cand_libs[nzchar(cand_libs) & dir.exists(cand_libs)])
+    if (length(cand_libs)) .libPaths(c(cand_libs, .libPaths()))
+} else {
+    devel_lib <- Sys.getenv("P2A_DEVEL_LIB", unset = file.path(root, "r-runtime-devel/library"))
+    extras_lib <- Sys.getenv("P2A_EXTRAS_LIB", unset = file.path(root, "r-extras/library"))
+    explicit_lib <- Sys.getenv("P2A_R_LIBRARY", unset = "")
+    renv_lib <- find_renv_lib(root)
+    cand_libs <- c(extra2, devel_lib, extras_lib, explicit_lib, renv_lib)
+    cand_libs <- unique(cand_libs[nzchar(cand_libs) & dir.exists(cand_libs)])
+    .libPaths(c(cand_libs, .libPaths()))
+}
 
 suppressPackageStartupMessages(library(jsonlite))
 cmd <- commandArgs(trailingOnly = TRUE)

@@ -44,8 +44,26 @@ markdown, JPEG, and CSV only.
 ```bash
 cd mcp/clusterProfiler-mcp
 python3 -m venv .venv && .venv/bin/pip install -r src/requirements.txt
+
+# Option A — Pinned renv baseline (default, 18 stable tools)
 Rscript -e 'renv::restore(project = "r-runtime", library = "r-runtime/renv/library", prompt = FALSE)'
 .venv/bin/python src/project_mcp.py
+
+# Option B — Bring-Your-Own-R (skip renv, auto-mount tools matching your existing R environment)
+P2A_EXECUTOR=user P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+
+# Option C — Offload R compute to user conda / Docker / SSH cluster
+P2A_EXECUTOR=conda P2A_CONDA_ENV=bioinfo P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+P2A_EXECUTOR=docker P2A_DOCKER_IMAGE=bioconductor/clusterprofiler:latest .venv/bin/python src/project_mcp.py
+P2A_EXECUTOR=ssh P2A_SSH_HOST=user@hpc-node .venv/bin/python src/project_mcp.py
+
+# Option D — Stateless Streamable HTTP (live R + inline PNG/CSV + zero temp dir leaks)
+P2A_TRANSPORT=streamable-http P2A_STATELESS_HTTP=1 P2A_STATELESS_ARTIFACTS=1 \
+  P2A_EXECUTOR=user P2A_AUTO_DISCOVER=1 .venv/bin/python src/project_mcp.py
+
+# Option E — Zero-compute stateless HTTP control plane (no R on server; validates + emits runnable plans)
+P2A_TRANSPORT=streamable-http P2A_STATELESS_HTTP=1 P2A_EXECUTOR=plan P2A_ALL_TOOLS=1 \
+  .venv/bin/python src/project_mcp.py
 ```
 
 The default server exposes **18 stable tools** backed by `r-runtime/renv.lock` (26 packages,
@@ -94,6 +112,11 @@ Client configuration (default 18-tool server):
   3 level-A GPSAdb verifications and genuine LLM closed-loop interpretation); v4 (17/17), v5 (2/2),
   v6 MeSH (2/2), v7 spatial (5 ok / 1 external BioMart blocker), and post-audit gap fixes (11/11:
   4 GSEA views + mouse `org.Mm.eg.db` + decoupled DO/MeSH/Reactome) all verified live over MCP stdio.
+- **Compute-decoupled & stateless modes.** Verified 5/5 in `verify_decoupled_modes.py`: default
+  `renv` stdio (18 tools), Bring-Your-Own-R `P2A_EXECUTOR=user` + `P2A_AUTO_DISCOVER=1` (auto-mounts
+  available tiers without `renv`), zero-compute `P2A_EXECUTOR=plan` (62 tools with parameter
+  validation and remote path pass-through), stateless Streamable HTTP with inline base64 PNG/CSV
+  and immediate temp-dir cleanup (`temp_leftovers = 0`), and stateless HTTP plan control plane.
 
 ## Limitations
 

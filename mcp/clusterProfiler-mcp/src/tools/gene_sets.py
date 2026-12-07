@@ -10,7 +10,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, run_r
+from _runtime import ToolError, abs_path, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-genesets")
 
@@ -37,9 +37,8 @@ def load_gmt(gmt_path: str) -> dict:
     Returns the number of gene sets, genes and memberships, plus the library as a
     TERM2GENE TSV that enrich_custom_sets can consume directly.
     """
-    if not Path(gmt_path).expanduser().is_file():
-        raise ToolError(f"GMT file not found: {gmt_path}")
-    payload = run_r("gene_sets.R", "readGMT", {"gmtFile": abs_path(gmt_path)}, "readGMT")
+    gmt_resolved = require_input_file(gmt_path, "GMT file")
+    payload = run_r("gene_sets.R", "readGMT", {"gmtFile": gmt_resolved}, "readGMT")
     return _finish(payload, "the supplied GMT")
 
 

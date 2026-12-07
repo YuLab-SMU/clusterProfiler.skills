@@ -15,7 +15,7 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, read_csv, run_r
+from _runtime import ToolError, abs_path, read_csv, require_input_file, run_r
 
 mcp = FastMCP("clusterprofiler-devel-evidence")
 
@@ -93,8 +93,7 @@ def adjudicate_evidence(
     A/B/C levels come from the source type, not from p-values. The response
     includes verdict counts and the provenance evidence hash.
     """
-    if not Path(evidence_bundle_path).expanduser().is_file():
-        raise ToolError(f"evidence bundle not found: {evidence_bundle_path}")
+    require_input_file(evidence_bundle_path, "evidence bundle")
     if not isinstance(min_independent, int) or min_independent < 1:
         raise ToolError("min_independent must be a positive integer")
 
@@ -144,10 +143,9 @@ def pathway_evidence(
     than local evidence sources; keep `max_pathways` and
     `max_datasets_per_driver` small for exploratory runs.
     """
-    if not Path(pathways_path).expanduser().is_file():
-        raise ToolError(f"pathways file not found: {pathways_path}")
-    if signed_path is not None and not Path(signed_path).expanduser().is_file():
-        raise ToolError(f"ranked file not found: {signed_path}")
+    require_input_file(pathways_path, "pathways file")
+    if signed_path is not None:
+        require_input_file(signed_path, "ranked file")
     if not 0.0 < alpha <= 1.0:
         raise ToolError("alpha must be in (0, 1]")
     if not 0.0 <= min_support <= 1.0:

@@ -12,7 +12,8 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
-from _runtime import ToolError, abs_path, check_cutoffs, check_sizes, run_r
+from _runtime import (ToolError, abs_path, check_cutoffs, check_sizes,
+                      require_input_file, run_r)
 
 mcp = FastMCP("clusterprofiler-extra-plots")
 
@@ -118,11 +119,7 @@ def plot_gsea_view(
     Runs `clusterProfiler::gseGO` with pinned RNG (`seed`) so repeated calls
     reproduce both the underlying CSV and the plotted terms.
     """
-    if not gene_list_file:
-        raise ToolError("gene_list_file is required")
-    gl_path = abs_path(gene_list_file)
-    if not Path(gl_path).exists():
-        raise ToolError(f"gene_list_file not found: {gl_path}")
+    gl_path = require_input_file(gene_list_file, "gene_list_file")
     if kind not in GSEA_VIEWS:
         raise ToolError(f"kind must be one of {sorted(GSEA_VIEWS)}")
     if ont not in {"BP", "MF", "CC", "ALL"}:
