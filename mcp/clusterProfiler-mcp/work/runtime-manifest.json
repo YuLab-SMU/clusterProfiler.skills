@@ -1,0 +1,140 @@
+{
+  "schema": "clusterprofiler-runtime-manifest/v1",
+  "verified_platform": "macos-arm64",
+  "r_version": "4.5.2",
+  "bioconductor_version": "3.22",
+  "notes": [
+    "L0 is locked by r-runtime/renv.lock (26 packages). Higher tiers rely on isolated project libraries plus explicitly audited host R packages listed below.",
+    "Never put r-extra2/library (DOSE 4.7.4) on global R_LIBS; DOSE 4.7.4 removed geneID which clusterProfiler 4.21.6 imports."
+  ],
+  "tiers": {
+    "L0_stable": {
+      "flag": "(default)",
+      "tools": 18,
+      "library": "r-runtime/renv/library",
+      "lockfile": "r-runtime/renv.lock",
+      "required_packages": {
+        "clusterProfiler": "4.18.2",
+        "enrichplot": "1.30.5",
+        "DOSE": "4.4.0",
+        "GOSemSim": "2.36.0",
+        "gson": "0.2.2",
+        "fgsea": "1.36.2",
+        "org.Hs.eg.db": "3.22.0",
+        "GO.db": "3.22.0",
+        "jsonlite": "*"
+      },
+      "optional_species_packages": {
+        "org.Mm.eg.db": "3.21.0 (host library; install via BiocManager for mouse analyses)"
+      }
+    },
+    "L1_extra_plots": {
+      "flag": "P2A_EXTRA_PLOTS=1",
+      "tools": 2,
+      "library": "r-extras/library",
+      "env_override": "P2A_EXTRAS_LIB",
+      "installer": "work/install-external-deps.R",
+      "required_packages": {
+        "ggupset": "*",
+        "ggarchery": "*",
+        "ggfun": "*"
+      },
+      "host_packages_for_gsea_plots": {
+        "ggridges": "0.5.7",
+        "aplot": "0.2.9",
+        "cowplot": "1.2.0"
+      }
+    },
+    "L2_devel_runtime": {
+      "flag": "P2A_DEVEL_RUNTIME=1",
+      "tools": 18,
+      "library": "r-runtime-devel/library",
+      "env_override": "P2A_DEVEL_LIB / P2A_R_LIBRARY",
+      "installers": [
+        "work/build-devel-runtime.R",
+        "work/upgrade-devel-runtime.sh",
+        "work/install-external-deps.R",
+        "work/fix-gpsadb.R"
+      ],
+      "required_packages": {
+        "clusterProfiler": "4.21.6",
+        "GOSemSim": "2.39.4",
+        "enrichit": "0.2.7",
+        "gpsadb": "0.1.4",
+        "aisdk.mcp": "0.1.3.1",
+        "mechgraph": "0.0.1"
+      },
+      "host_packages": {
+        "aisdk": "1.5.0"
+      }
+    },
+    "L3_knowledge_sources": {
+      "flag": "P2A_KNOWLEDGE_SOURCES=1",
+      "tools": 5,
+      "library": "r-extra2/library",
+      "env_override": "P2A_EXTRA2_LIB",
+      "isolated_subprocess_only": true,
+      "installers": [
+        "work/install-bioc-annotation-deps.R",
+        "work/install-knowledge-sources.R",
+        "work/install-meshdb.R"
+      ],
+      "required_packages": {
+        "DOSE": "4.7.4",
+        "meshes": "1.39.3",
+        "reactome.db": "1.95.0",
+        "MeSHDbi": "1.46.0",
+        "graphite": "*"
+      },
+      "data_assets": {
+        "MeSH.Hsa.eg.db.sqlite": {
+          "path": "r-extra2/library/MeSH.Hsa.eg.db/inst/extdata/MeSH.Hsa.eg.db.sqlite",
+          "env_override": "P2A_MESH_DB",
+          "expected_bytes": 2832003072,
+          "source": "Bioconductor 3.10 MeSH.Hsa.eg.db 1.13.0"
+        }
+      }
+    },
+    "L4_v4_capabilities": {
+      "flag": "P2A_V4=1",
+      "tools": 13,
+      "library": "r-extra3/library",
+      "env_override": "P2A_EXTRA3_LIB",
+      "installers": [
+        "work/install-v4-sources.R",
+        "work/install-aisdk-extensions.R"
+      ],
+      "required_packages": {
+        "MicrobiomeProfiler": "1.19.2",
+        "aisdk.acp": "0.1.0.3",
+        "aisdk.bioc": "*",
+        "aisdk.channels": "*",
+        "aisdk.console": "*",
+        "aisdk.datatools": "*",
+        "aisdk.evidence": "*",
+        "aisdk.providers": "*",
+        "aisdk.shiny": "*",
+        "aisdk.skills": "*",
+        "aisdk.slm": "*",
+        "capR": "*"
+      },
+      "host_packages": {
+        "DESeq2": "1.48.2",
+        "limma": "3.66.0",
+        "aisdk": "1.5.0",
+        "aisdk.orchestration": "0.1.0"
+      }
+    },
+    "L5_spatial_extension": {
+      "flag": "P2A_SPATIAL=1",
+      "tools": 6,
+      "library": "host R library + L0/L2",
+      "host_packages": {
+        "SVP": "1.2.0",
+        "GSVA": "2.4.9",
+        "SpatialExperiment": "1.20.0",
+        "biomaRt": "2.64.0"
+      }
+    }
+  }
+}

@@ -1,17 +1,18 @@
 # clusterProfiler.skills
 
-Agent-readable material for [clusterProfiler](https://github.com/YuLab-SMU/clusterProfiler),
-built from the package's own publications and a pinned release of its source code.
+Agent-readable material and MCP tooling for [clusterProfiler](https://github.com/YuLab-SMU/clusterProfiler),
+built from the package's publications, its pinned Bioconductor release, and its upstream devel ecosystem
+(*From Enrichment to Adjudication*).
 
 | Component | Path | Contents |
 | --- | --- | --- |
 | Paper skill | [`skills/clusterprofiler-papers/`](skills/clusterprofiler-papers/) | 22 files — reading guide, reviewed full texts, figures and tables of four papers |
-| MCP server | [`mcp/clusterProfiler-mcp/`](mcp/clusterProfiler-mcp/) | Python MCP server exposing 18 clusterProfiler operations over stdio |
-| MCP archive | [`mcp/clusterProfiler-mcp.zip`](mcp/clusterProfiler-mcp.zip) | the same server, packaged; sha256 `aa5a6f3d…` |
+| MCP orchestration skill | [`skills/clusterprofiler-mcp/`](skills/clusterprofiler-mcp/) | 3 files — 6-tier tool routing, ID/file contracts, four-gate adjudication workflow |
+| MCP server | [`mcp/clusterProfiler-mcp/`](mcp/clusterProfiler-mcp/) | Python/R MCP server exposing **18** stable tools by default and **62** tools with all 5 optional flags |
+| Coverage matrix | [`reports/`](reports/) | v3 capability coverage audit (`ppt-coverage-matrix.{md,json,html}`, `ppt-v2-v3-diff.md`) |
 
-Both components were produced by a Paper2Agent conversion: the paper skill is a reviewed reading
-package, and every MCP tool is a thin wrapper over the pinned R package rather than a
-reimplementation of its statistics.
+Every MCP tool is a thin wrapper over real upstream R packages rather than a reimplementation of
+their statistics.
 
 ## Papers
 
@@ -26,31 +27,46 @@ reimplementation of its statistics.
   themes among gene clusters. *OMICS* 16(5):284–287.
   doi:[10.1089/omi.2011.0118](https://doi.org/10.1089/omi.2011.0118)
 
-## Use the paper skill
+## Use the skills
 
-Copy or symlink `skills/clusterprofiler-papers/` into your agent's skill directory — for DeepSeek
-Harness that is `~/.agents/skills/`. It has no runtime dependency: markdown, JPEG and CSV only.
+Copy or symlink `skills/clusterprofiler-papers/` and `skills/clusterprofiler-mcp/` into your
+agent's skills directory (for example `~/.agents/skills/`). Neither skill has runtime dependencies:
+markdown, JPEG, and CSV only.
 
-`SKILL.md` routes an agent to `references/index.md`; from there the agent searches
-`references/paper.md` and `references/supplement.md` by heading and reads figures and tables out of
-`assets/`. Reading the whole of both documents is discouraged — they are ~195 000 characters of
-continuous prose.
+- `clusterprofiler-papers` routes an agent via `references/index.md` to bounded passages in
+  `references/paper.md` and `references/supplement.md`, plus publisher artwork and tables in `assets/`.
+- `clusterprofiler-mcp` guides tool selection across all six activation tiers, enforces strict ID
+  and delimiter contracts (e.g. `SYMBOL` for GPSAdb, bare Entrez for `nse_kegg`, TSV for
+  `enrich_custom_sets`), and encodes the four-gate mechanism adjudication workflow.
 
 ## Use the MCP server
 
 ```bash
-unzip clusterProfiler-mcp.zip && cd clusterProfiler-mcp
+cd mcp/clusterProfiler-mcp
 python3 -m venv .venv && .venv/bin/pip install -r src/requirements.txt
 Rscript -e 'renv::restore(project = "r-runtime", library = "r-runtime/renv/library", prompt = FALSE)'
 .venv/bin/python src/project_mcp.py
 ```
 
-The R library is restored from `r-runtime/renv.lock` at install time (26 packages, ~680 MB), which
-is why the archive ships the lockfile rather than compiled binaries. `mcp/clusterProfiler-mcp/USAGE.md`
-documents the 18 tools, their parameters, the input file formats, the environment variables and the
-reproducibility rules.
+The default server exposes **18 stable tools** backed by `r-runtime/renv.lock` (26 packages,
+`clusterProfiler 4.18.2` / Bioconductor 3.22). Five opt-in environment flags mount additional tiers
+in isolated R libraries without touching the stable baseline:
 
-Client configuration:
+| Flag | Added tools | Scope |
+| --- | --- | --- |
+| *(default)* | 18 | Core GO/KEGG/MKEGG/WikiPathways/custom ORA & GSEA, `compareCluster`, `simplify`, `plot_ora`, ID mapping, GMT/GSON |
+| `P2A_EXTRA_PLOTS=1` | +2 | `plot_ora_view` (8 ORA views) + `plot_gsea_view` (`gseaplot2`, `ridgeplot`, `gsearank`, `dotplot`) |
+| `P2A_DEVEL_RUNTIME=1` | +18 | `clusterProfiler 4.21.6`: `nse*`/`mnse_go`, STRING PPI, multi-omics fusion, four-gate mechanism adjudication, GPSAdb verification, LLM `interpret_*` |
+| `P2A_KNOWLEDGE_SOURCES=1` | +5 | Isolated `r-extra2` subprocess: `DOSE 4.7.4` (`enrich_do`/`gse_do`), `meshes` (`enrich_mesh`/`gse_mesh`), `reactome.db` (`build_reactome_sets`) |
+| `P2A_V4=1` | +13 | Isolated `r-extra3`: `design_ranked_gsea`, GSON/MSigDB, `MicrobiomeProfiler` (10 sets), `mechgraph`, semantic modules, multi-agent interpret, `aisdk.acp` + 12 extensions, SHA-256 `session_ledger`, `enrichit` benchmark |
+| `P2A_SPATIAL=1` | +6 | Disclosed scope extension: GSVA x4 scoring, Moran's I / LISA / Lee's L, direct `SVP` S4 pipeline, `evaluate_discovery`, `spatial_to_prior`, `map_cross_species` |
+
+See [`mcp/clusterProfiler-mcp/USAGE.md`](mcp/clusterProfiler-mcp/USAGE.md) for full documentation,
+[`mcp/clusterProfiler-mcp/work/runtime-manifest.json`](mcp/clusterProfiler-mcp/work/runtime-manifest.json)
+for exact isolated and host R package versions, and run
+`python3 mcp/clusterProfiler-mcp/work/doctor.py` to verify your local environment.
+
+Client configuration (default 18-tool server):
 
 ```json
 {
@@ -65,35 +81,32 @@ Client configuration:
 
 ## What was verified
 
-**Paper skill.** `paper_bundle.py verify --strict` exits 0 with status `reviewed_with_limitations`.
-Every page of the four sources carries a page-specific review note, and each remaining extractor
-diagnostic was adjudicated against the visible page (PMC furniture, per-reference link decorations,
-fused superscripts, hyphenated DOIs, unreadable OCR form pages). Figures come from publisher
-artwork, not crops of the printed pages.
-
-**MCP server.** 18 tools, 22 acceptance cases, passing in three independent setups: the development
-environment, a clean environment with a separately restored R library, and the unzipped release
-inside a directory whose path contains a space. Tools were checked against direct `Rscript` runs of
-the same upstream functions in two independent verification rounds (9 tools each, 8 defects found
-and repaired). Runtime: R 4.5.2, Bioconductor 3.22, clusterProfiler 4.18.2 from
-`YuLab-SMU/clusterProfiler@1e8b585`.
+- **Paper skill.** `paper_bundle.py verify --strict` exits 0 with status `reviewed_with_limitations`.
+  Every page of the four sources carries a page-specific review note, and all figures come from
+  publisher artwork.
+- **Stable baseline (18 tools).** 22 acceptance cases passing in three independent setups (project,
+  clean R library, and space-containing path), verified row-by-row against direct `Rscript` calls in
+  two independent rounds (R 4.5.2 / Bioc 3.22 / `clusterProfiler 4.18.2`).
+- **Full 62-tool expansion.** Audited against the 33-slide v3 *From Enrichment to Adjudication* deck
+  in [`reports/ppt-coverage-matrix.md`](reports/ppt-coverage-matrix.md): **40/40 = 100.0%** core
+  toolifiable chain and **44/49 = 89.8%** under the disclosed spatial scope extension (strict v3
+  baseline snapshot preserved at 81.6% / 100.0%). End-to-end 11-step chain passed 11/11 (including
+  3 level-A GPSAdb verifications and genuine LLM closed-loop interpretation); v4 (17/17), v5 (2/2),
+  v6 MeSH (2/2), v7 spatial (5 ok / 1 external BioMart blocker), and post-audit gap fixes (11/11:
+  4 GSEA views + mouse `org.Mm.eg.db` + decoupled DO/MeSH/Reactome) all verified live over MCP stdio.
 
 ## Limitations
 
-- The full texts of three papers come from PMC HTML printings: Cell Press and Mary Ann Liebert
-  return 403 for the publisher PDFs and Europe PMC reports them as not open access. Their artwork
-  nevertheless comes from publisher files. The Nature Protocols 2024 PDF is a copy supplied by its
-  authors.
-- `reviewed_with_limitations` is not a claim of scientific accuracy: it records that every page was
-  read and every flagged diagnostic was adjudicated, on top of mechanical checks.
-- The MCP server was validated on macOS arm64 only (R 4.5.2 / Bioconductor 3.22).
-- Only `org.Hs.eg.db` is installed; `simplify_go` on a non-human OrgDb falls back to the human GO
-  structure — an upstream trap the wrapper reports but does not block.
-- `enrich_kegg`, `gsea_kegg` and the WikiPathways tools read live annotation services, so results
-  follow the current library rather than a pinned snapshot. KEGG module analysis legitimately
-  returns few rows.
-- `enrichDO` / `gseaDO` are not delivered: DOSE 4.4.0 no longer ships the Disease Ontology
-  annotation. `plot_gsea` is not delivered either, because its results were not reproducible.
+- The full texts of three papers come from PMC HTML printings (publisher PDFs return 403); their
+  artwork nevertheless comes from publisher files. The Nature Protocols 2024 PDF is author-supplied.
+- Validated on macOS arm64 (R 4.5.2 / Bioconductor 3.22). Optional tiers (`L1`–`L5`) require
+  building the isolated libraries with the installers in `mcp/clusterProfiler-mcp/work/` plus the
+  host Bioconductor/CRAN packages listed in `runtime-manifest.json`.
+- `enrich_kegg`, `gsea_kegg`, WikiPathways, GPSAdb, STRING, and BioMart rely on live online services
+  (and `map_cross_species` / full human STRING downloads can be blocked by restrictive proxies).
+- `ReactomePA` is incompatible with `DOSE 4.7.4`; Reactome is served via `build_reactome_sets`
+  (`reactome.db`) piped into `enrich_custom_sets`. `dsea()` and `Rho` are explicitly labelled
+  equivalents (`design_ranked_gsea`, `session_ledger`).
 
 ## Licence and provenance
 

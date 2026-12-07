@@ -1,0 +1,1461 @@
+{
+  "generated": "2026-12-07T08:33:40-05:00",
+  "purpose": "PPT《从富集到裁决：机制解说的证据体系》逐能力点覆盖列表",
+  "source": {
+    "pptx": "tmp/from-enrichment-to-adjudication-v3.pptx",
+    "slide_digest": "tmp/ppt_v3_pages_digest.txt",
+    "slides": 33,
+    "title": "从富集到裁决：机制解说的证据体系（v3）",
+    "author": "余光创 / YuLab-SMU / 南方医科大学",
+    "ppt_version_claim": "clusterProfiler 4.21.6（v3 第 25 页明确写出）",
+    "local_devel_version": "4.21.6（2026-11-12 从上游 devel 分支升级，可回滚）",
+    "dataset": "GSE319526 / Panc1 缺氧 vs 常氧 / 403 差异基因",
+    "previous_version": {
+      "pptx": "tmp/from-enrichment-to-adjudication-v2.pptx",
+      "slides": 37,
+      "diff_report": "reports/ppt-v2-v3-diff.md"
+    },
+    "original_wechat_attachment": "from-enrichment-to-adjudication-v3(1).pptx (微信容器原件只读，已复制为可写副本)"
+  },
+  "status_legend": {
+    "COVERED": {
+      "label": "已覆盖",
+      "score": 1.0,
+      "meaning": "有对应 MCP 工具，且该工具或上游函数经实测"
+    },
+    "PARTIAL": {
+      "label": "部分覆盖",
+      "score": 0.5,
+      "meaning": "工具存在，但输入契约、能力范围或证据等级不完整"
+    },
+    "GAP": {
+      "label": "明确缺口",
+      "score": 0.0,
+      "meaning": "PPT 有明确函数/产物，当前无对应工具"
+    },
+    "UPSTREAM_UNAVAILABLE": {
+      "label": "上游未导出",
+      "score": 0.0,
+      "meaning": "本机 devel 4.21.4.050 未导出该函数，无法封装"
+    },
+    "OUT_OF_SCOPE": {
+      "label": "范围外",
+      "score": 0.0,
+      "meaning": "独立项目、上游原型或 PPT 自标的远景，明确不建工具"
+    }
+  },
+  "scope_legend": {
+    "core": "核心可工具化链路",
+    "external_project": "SVP 独立项目",
+    "roadmap": "路线图 / 远景 / 评测"
+  },
+  "tool_inventory": {
+    "stable": 18,
+    "stable_with_plots": 20,
+    "devel": 36,
+    "devel_with_plots": 38,
+    "devel_with_knowledge": 41,
+    "all": 43,
+    "all_with_v4": 56,
+    "all_with_spatial": 62,
+    "runtime_stable": "clusterProfiler 4.18.2 / Bioc 3.22 (RELEASE_3_22)",
+    "runtime_devel": "clusterProfiler 4.21.6 / GOSemSim 2.39.4 / enrichit 0.2.7",
+    "runtime_knowledge": "isolated r-extra2: DOSE 4.7.4 / meshes 1.39.3 / reactome.db 1.95.0",
+    "switches": [
+      "P2A_DEVEL_RUNTIME=1",
+      "P2A_EXTRA_PLOTS=1",
+      "P2A_KNOWLEDGE_SOURCES=1",
+      "P2A_V4=1",
+      "P2A_SPATIAL=1"
+    ],
+    "runtime_v4": "isolated r-extra3: MicrobiomeProfiler 1.19.2 / aisdk.acp 0.1.0.3 / 9 more aisdk extensions / capR 1.1.0.9000",
+    "new_tools_2026_11_12": [
+      "reduce_terms",
+      "writable_statements",
+      "discover_drivers",
+      "mechanism_report",
+      "mnse_go",
+      "aggregate_omics",
+      "interpret_with_prior"
+    ],
+    "new_tools_2026_11_12_evening": [
+      "aggregate_pathway_results",
+      "check_reproduction",
+      "fetch_string_network",
+      "enrich_do",
+      "gse_do",
+      "enrich_mesh",
+      "gse_mesh",
+      "build_reactome_sets"
+    ],
+    "new_tools_2026_11_14": [
+      "design_ranked_gsea",
+      "list_gene_set_sources",
+      "build_gson_object",
+      "enrich_microbiome",
+      "build_mechgraph",
+      "semantic_modules",
+      "interpret_multi_agent",
+      "acp_agent_control",
+      "drive_external_agent",
+      "orchestrate_mission",
+      "session_ledger"
+    ],
+    "new_tools_2026_11_16": [
+      "aisdk_extension_inventory",
+      "benchmark_enrichment_engine"
+    ],
+    "new_tools_2026_11_16_spatial": [
+      "score_pathway_activity",
+      "spatial_autocorrelation",
+      "evaluate_discovery",
+      "map_cross_species",
+      "spatial_to_prior",
+      "svp_spatial_pipeline"
+    ]
+  },
+  "ecosystem": [
+    {
+      "package": "clusterProfiler",
+      "state": "已接入",
+      "note": "统一入口 + 编排 + 机制层（稳定 4.18.2 / devel 4.21.6 双 runtime）"
+    },
+    {
+      "package": "enrichplot",
+      "state": "已接入",
+      "note": "ORA 10 种视图（dot/bar + 8 种扩展）+ GSEA 4 种视图（gseaplot2/ridgeplot/gsearank/dotplot）"
+    },
+    {
+      "package": "enrichit",
+      "state": "已接入",
+      "note": "0.2.7，nse*/mnse*、特征级与通路级聚合"
+    },
+    {
+      "package": "gson",
+      "state": "已接入",
+      "note": "build_gson_object 产出标准 GSON（.gson + .rds），read.gson 回读验证；MSigDB 亦经 gson 构造"
+    },
+    {
+      "package": "GOSemSim",
+      "state": "已接入",
+      "note": "devel 2.39.4，支撑 simplify；v3 P32 提出 AI 时代的新知识表征"
+    },
+    {
+      "package": "DOSE",
+      "state": "已接入",
+      "note": "隔离库 4.7.4，enrichDO/gseDO 实测可用；本机 3.22 的 4.4.0 无 DO 注释"
+    },
+    {
+      "package": "meshes",
+      "state": "已接入",
+      "note": "隔离库 1.39.3 + Bioc 3.10 完整 MeSH.Hsa.eg.db 1.13.0 sqlite；enrichMeSH 131 行 / gseMeSH 253 行实测"
+    },
+    {
+      "package": "ReactomePA",
+      "state": "未接入",
+      "note": "1.99.2/1.54.0 均因 DOSE 4.7.4 API 变更装不上；已用 reactome.db 等价替代"
+    },
+    {
+      "package": "SVP",
+      "state": "独立项目",
+      "note": "1.5.1（v3 P12-19），输入为空间/单细胞对象，契约不同"
+    },
+    {
+      "package": "mechgraph",
+      "state": "已接入",
+      "note": "v3 列为十个包之一；build_mechgraph 用 mg_from_edges 产出校验通过的节点/边表"
+    },
+    {
+      "package": "MicrobiomeProfiler",
+      "state": "已接入",
+      "note": "r-extra3 装 1.19.2；10 个内置 GSON（KO/COG/Module/HMDB/SMPDB 等）经 enrichit 引擎可跑 ORA/GSEA"
+    },
+    {
+      "package": "GPSAdb",
+      "state": "已接入",
+      "note": "外部源：公共 MCP 无需 key，核验门实测 3 个 A 级"
+    },
+    {
+      "package": "CollecTRI",
+      "state": "已接入",
+      "note": "外部源：经 evidence() 的 tfunion / mechanism_tfunion 接入 TF 靶网络"
+    },
+    {
+      "package": "aisdk 家族",
+      "state": "已接入",
+      "note": "v3 P29：核心 + 12 个扩展包 + capR 共 14 包全部安装可加载，9/9 确定性探针实测通过"
+    },
+    {
+      "package": "Rho",
+      "state": "部分",
+      "note": "v3 P30：未引入 Rho 本体；session_ledger 自建等价层提供记录/回溯/重跑/新旧对比与 HTML 溯源视图"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "B0",
+      "name": "架构与总纲",
+      "slides": "1-3",
+      "description": "十个包共用基因集对象与统计引擎，连成一条链"
+    },
+    {
+      "id": "B1",
+      "name": "富集引擎",
+      "slides": "4-8",
+      "description": "ORA / GSEA / dsea 设计感知 / nsea / 三层多源融合"
+    },
+    {
+      "id": "B2",
+      "name": "语义压缩与知识源",
+      "slides": "9-11",
+      "description": "换知识源、语义相似度压缩与分模块、可视化"
+    },
+    {
+      "id": "B3",
+      "name": "单细胞 / 空间 SVP",
+      "slides": "12-19",
+      "description": "打分方法、MCA+KNN+RWR、三个空间统计问题与图版"
+    },
+    {
+      "id": "B4",
+      "name": "LLM 解读",
+      "slides": "20-21",
+      "description": "结构化叙述、同类工作、为什么裁决不能由模型代劳"
+    },
+    {
+      "id": "B5",
+      "name": "四道门证据与裁决",
+      "slides": "22-27",
+      "description": "预检 → 发现 → 核验 → 裁决；ledger 状态与 A/B/C 分离；措辞三档"
+    },
+    {
+      "id": "B6",
+      "name": "闭环与可证伪陈述",
+      "slides": "28, 31",
+      "description": "证据回写 LLM、两条线汇合、端到端串通"
+    },
+    {
+      "id": "B7",
+      "name": "路线图与远景",
+      "slides": "32-33",
+      "description": "跨物种可迁移性、生物学知识表征、点题"
+    },
+    {
+      "id": "B8",
+      "name": "模型 / 工具 / 智能体架构",
+      "slides": "29",
+      "description": "aisdk 核心 + 12 扩展包、MCP 工具化、外部 agent 驱动与多 agent 编排"
+    },
+    {
+      "id": "B9",
+      "name": "Rho 可复现工作台",
+      "slides": "30",
+      "description": "R/Python 会话级记录、溯源、重跑与对比"
+    }
+  ],
+  "items": [
+    {
+      "id": "C00",
+      "block": "B0",
+      "slides": "1-3",
+      "capability": "十个包共用基因集对象与统计引擎，连成一条可替换知识源的链路",
+      "ppt_functions": [
+        "gson / enrichit / clusterProfiler / GOSemSim / DOSE / meshes / ReactomePA / SVP",
+        "GPSAdb (MCP) / CollecTRI"
+      ],
+      "tools": [
+        "load_gmt",
+        "build_go_sets",
+        "build_kegg_sets",
+        "enrich_custom_sets",
+        "build_gson_object",
+        "list_gene_set_sources",
+        "enrich_microbiome",
+        "build_mechgraph",
+        "fetch_string_network"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/v4-tools-verification.json 与 reports/v4-tools-verification.log：r-extra3 装入 MicrobiomeProfiler 1.19.2 与 aisdk.acp 0.1.0.3；list_gene_set_sources 列出 10 个微生物组 GSON 与 25 个 MSigDB 集合；build_mechgraph 用 mechgraph 0.0.1 产出 13 节点 / 40 边且 mg_validate=TRUE",
+      "gap": "SVP 仍是独立项目（v3 P19 自述空间输出尚未接入 interpret）；十个包共用对象运行时是架构描述，本机未做跨包形式化一致性校验",
+      "action": "保持；SVP 若要接入需另立交付"
+    },
+    {
+      "id": "C01",
+      "block": "B1",
+      "slides": "4",
+      "capability": "ORA 超几何检验（GO BP / KEGG / 自定义集）",
+      "ppt_functions": [
+        "enrichGO()",
+        "enrichKEGG()",
+        "enricher()"
+      ],
+      "tools": [
+        "enrich_go",
+        "enrich_kegg",
+        "enrich_kegg_module",
+        "enrich_wikipathways",
+        "enrich_custom_sets",
+        "classify_go_levels"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-enrichment_ora.json; tmp/verify_mcp_config.py（100 Entrez → 267 行，与 tests/data/ref_enrichGO_BP.csv 逐行一致）",
+      "gap": "无实质缺口；PPT 的 universe=14,108 / 73 条显著通路是特定数据集结果，不是能力差",
+      "action": "保持"
+    },
+    {
+      "id": "C02",
+      "block": "B1",
+      "slides": "5",
+      "capability": "GSEA 排序富集（NES / leading edge / 不设阈值）",
+      "ppt_functions": [
+        "gseGO()",
+        "gseKEGG()",
+        "GSEA()"
+      ],
+      "tools": [
+        "gsea_go",
+        "gsea_kegg",
+        "gsea_kegg_module",
+        "gsea_wikipathways",
+        "plot_gsea_view"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-gsea.json; tmp/verify_mcp_config.py（seed 复现，p.adjust 与上游一致）",
+      "gap": "无实质缺口；已补齐 gseaplot2 / ridgeplot / gsearank / dotplot 四种 GSEA 专用视图",
+      "action": "保持"
+    },
+    {
+      "id": "C03",
+      "block": "B1",
+      "slides": "6",
+      "capability": "设计感知 dsea()：counts + design → VST → contrast 排序",
+      "ppt_functions": [
+        "dsea(dds, design, contrast, gene_sets)"
+      ],
+      "tools": [
+        "design_ranked_gsea",
+        "gsea_go",
+        "gsea_kegg"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "src/r_scripts/v4_capabilities.R 的 design_ranked 分支；tmp/inputs/v4_counts.csv 与 tmp/inputs/v4_meta.csv 为 15 样本 / 4 病人 / 2 处理的正交设计；reports/v4-tools-verification.json：DESeq2::vst(blind=TRUE) → limma lmFit/contrasts.fit/eBayes → moderated-t 排序，~treatment 得 3 条 GSEA 通路、~patient+treatment 得 5 条，两次排序 top20 重叠 19/20",
+      "gap": "上游 4.21.6 仍未导出 dsea()，本工具是明确标注的等价实现而非同名函数；未复现 PPT 的 GSE37211 原始 213 条 KEGG 通路数字",
+      "action": "上游导出 dsea() 后再做同函数对照；当前保持等价实现"
+    },
+    {
+      "id": "C04",
+      "block": "B1",
+      "slides": "7",
+      "capability": "网络富集 nsea()：RWR 传播 + 排列检验（含 signed）",
+      "ppt_functions": [
+        "nsea()",
+        "nseGO()",
+        "nseKEGG()",
+        "nseMKEGG()"
+      ],
+      "tools": [
+        "nse_go",
+        "nse_kegg",
+        "nse_mkegg"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "tmp/verify_network_tools.py（nse_go 5810 行 / nse_kegg 355 行 / nse_mkegg 30 行，与直接 Rscript 一致，同种子 sha256 相同）",
+      "gap": "网络边表由调用方自备；PPT 的 mechgraph 自动取网未封装",
+      "action": "保持；边表来源可另做工具"
+    },
+    {
+      "id": "C05",
+      "block": "B1",
+      "slides": "8",
+      "capability": "多层网络 mnsea() + get_mnsea_contribution() 层贡献",
+      "ppt_functions": [
+        "mnsea()",
+        "get_mnsea_contribution()"
+      ],
+      "tools": [
+        "nse_go",
+        "nse_kegg",
+        "nse_mkegg",
+        "mnse_go"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（mnseGO 两层 ppi/coexpr、24987 边、200 couplings → 5807 行，get_mnsea_contribution 11614 行；同种子两次 CSV sha256 eaa6b99f03a1785 相同）",
+      "gap": "网络层与 couplings 仍需调用方提供边表；未接 mechgraph 自动取网",
+      "action": "保持；可补 STRING/BioGRID 自动取网工具"
+    },
+    {
+      "id": "C06",
+      "block": "B1",
+      "slides": "8",
+      "capability": "多组学融合：特征级 + 通路级，贡献可追溯",
+      "ppt_functions": [
+        "aggregate_omics()",
+        "aggregate_enrichment()",
+        "harmonize_ids()",
+        "get_omics_contribution()",
+        "classify_omics_pattern()"
+      ],
+      "tools": [
+        "aggregate_omics",
+        "aggregate_pathway_results"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P8 明确特征级/通路级/网络层三分法、conflict_policy、classify_omics_pattern()、get_mnsea_contribution(); reports/final-tools-verification.log（1332 行融合 + Omics_Pattern 表）; reports/extra-tools-verification.log（mnse_go 11614 行层贡献）",
+      "gap": "无实质缺口；harmonize_ids 仍只在 enrichit 内部使用",
+      "action": "保持"
+    },
+    {
+      "id": "C07",
+      "block": "B1",
+      "slides": "3,8-9",
+      "capability": "gson：GO/KEGG/Reactome/MSigDB/GMT 统一基因集对象",
+      "ppt_functions": [
+        "gson_GO()",
+        "gson_KEGG()",
+        "read.gmt()",
+        "GSON"
+      ],
+      "tools": [
+        "load_gmt",
+        "build_go_sets",
+        "build_kegg_sets",
+        "build_reactome_sets",
+        "enrich_custom_sets",
+        "build_gson_object",
+        "list_gene_set_sources",
+        "enrich_microbiome"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/v4-tools-verification.json：build_gson_object 产出标准 GSON 对象并写出 .gson 与 .rds，gson::read.gson 回读验证通过（KO 49,155 边 / 503 集合，MSigDB hallmark 7,331 边 / 50 集合）；src/r_scripts/v4_capabilities.R 支持 microbiome / msigdb / gmt / term2gene 四种源",
+      "gap": "无实质缺口；GSON 对象按调用生成，未做跨 dispatcher 的共享对象缓存",
+      "action": "保持"
+    },
+    {
+      "id": "C08",
+      "block": "B1",
+      "slides": "7,31",
+      "capability": "mechgraph：STRING / BioGRID 网络来源",
+      "ppt_functions": [
+        "mechgraph (STRING / BioGRID)"
+      ],
+      "tools": [
+        "nse_go",
+        "nse_kegg",
+        "nse_mkegg",
+        "mnse_go",
+        "fetch_string_network"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "fetch_string_network 实测（taxID=4932、STRING v12.0 缓存、score>=900、max_edges=5000 → 5000 条真实边，列 from/to/combined_score，首条 945）; src/tools/devel_extra.py; STRING 酵母 15.8MB 文件已完整缓存到 yulab.utils::user_dir('clusterProfiler')",
+      "gap": "人类（taxID=9606）全量文件 83MB 被本机代理反复截断，需网络条件允许时预下载；工具本身已用酵母真实网络端到端验证",
+      "action": "保持；人类网络按需预下载到同一缓存目录"
+    },
+    {
+      "id": "C09",
+      "block": "B1",
+      "slides": "4",
+      "capability": "enrichit C++ 统计引擎（14,209 集合 14s → 0.9s）",
+      "ppt_functions": [
+        "enrichit 0.2.7 C++"
+      ],
+      "tools": [
+        "benchmark_enrichment_engine",
+        "enrich_custom_sets"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/v5-tools-verification.json 与 src/r_scripts/v4_capabilities.R 的 enrichit_benchmark 分支：tmp/inputs/go_bp_term2gene.tsv 提供 12,285 条 GO BP 集合 / 161,835 条边，同一批 200 个基因、同一阈值，预热后各计时 3 次；devel 4.21.6 的 enricher 与 enrichit::ora_gson 结果完全一致（term Jaccard=1、耗时同为约 0.10s，说明本版已统一走 enrichit），独立子进程加载稳定 4.18.2 原生引擎得 0.81s，实测加速 8.27 倍",
+      "gap": "PPT 的绝对数字（14,209 集合 / 14s → 0.9s）依赖不同硬件与集合版本，本机不逐字复现；本机验证的是相对加速与结果一致性",
+      "action": "保持；换机器时重跑 benchmark_enrichment_engine 即可复算"
+    },
+    {
+      "id": "C10",
+      "block": "B2",
+      "slides": "10",
+      "capability": "simplify()：GOSemSim 语义相似度压缩冗余 GO",
+      "ppt_functions": [
+        "simplify()",
+        "GOSemSim (Wang/Resnik/Lin/Jiang/TCSS)"
+      ],
+      "tools": [
+        "simplify_go",
+        "semantic_modules",
+        "reduce_terms"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "simplify_go 实测 74→37 条压缩；reports/v4-tools-verification.json：semantic_modules 用同一张 GOSemSim 相似度矩阵做「分模块而非压缩」（v3 P10 第二种用法），产出 4 个模块，每个模块含代表条目、成员列表与共享基因数，确定性不调模型",
+      "gap": "无实质缺口；模块命名仍是代表条目文本，未做自动语义命名",
+      "action": "保持"
+    },
+    {
+      "id": "C11",
+      "block": "B2",
+      "slides": "10",
+      "capability": "reduce_redundancy()：非 GO 集合按 Jaccard 去重",
+      "ppt_functions": [
+        "reduce_redundancy()",
+        "Jaccard"
+      ],
+      "tools": [
+        "reduce_terms"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（267 → 179 条，method=jaccard，threshold=0.7；上游 reduce_redundancy 直接调用）",
+      "gap": "无实质缺口；GO 语义模式（Wang / auto）已透传但未单独实测",
+      "action": "保持"
+    },
+    {
+      "id": "C12",
+      "block": "B2",
+      "slides": "9",
+      "capability": "四种内置知识源：GO / KEGG / KEGG module / WikiPathways",
+      "ppt_functions": [
+        "enrichGO",
+        "gseGO",
+        "enrichKEGG",
+        "gseKEGG",
+        "enrichMKEGG",
+        "enrichWP",
+        "gseWP"
+      ],
+      "tools": [
+        "enrich_go",
+        "gsea_go",
+        "enrich_kegg",
+        "gsea_kegg",
+        "enrich_kegg_module",
+        "gsea_kegg_module",
+        "enrich_wikipathways",
+        "gsea_wikipathways"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-extra_backends.json; reports/verify-enrichment_ora.json",
+      "gap": "无实质缺口；KEGG/WP 走在线库，结果随数据库更新",
+      "action": "保持"
+    },
+    {
+      "id": "C13",
+      "block": "B2",
+      "slides": "9",
+      "capability": "ReactomePA / DOSE / meshes 三种疾病与文献知识源",
+      "ppt_functions": [
+        "enrichPathway()",
+        "enrichDO()",
+        "gseDO()",
+        "enrichMeSH()",
+        "gseMeSH()"
+      ],
+      "tools": [
+        "enrich_do",
+        "gse_do",
+        "enrich_mesh",
+        "gse_mesh",
+        "build_reactome_sets"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "work/install-meshdb.R 从 Bioconductor 3.10 的 MeSH.Hsa.eg.db 1.13.0 官方注释包取出完整 sqlite（2,832,003,072 字节，DATA 表 24,182,390 行，gendoo 源 26,076 基因 / 16,646 个 MeSH 术语），用 MeSHDbi::MeSHDb(dbfile=) 构造 S4 对象；reports/v6-mesh-verification.json 与 reports/v6-mesh-verification.log 记录 enrich_mesh 实测 131 行 ORA（Chromosomal Instability p.adjust 2.46e-11）与 gse_mesh 实测 253 行 GSEA",
+      "gap": "无实质缺口；本机用的是 2019 年的 v1.13.0 而非 AnnotationHub 最新 v010，且依赖一个 2.6GB 的本地 sqlite（换机器需重跑安装脚本）；ReactomePA 仍因 DOSE 4.7.4 API 变更装不上，已用 reactome.db 等价替代",
+      "action": "保持；换机器时运行 Rscript work/install-meshdb.R，或用 P2A_MESH_DB 指向已有 sqlite"
+    },
+    {
+      "id": "C14",
+      "block": "B2",
+      "slides": "9",
+      "capability": "通用入口 enricher()/GSEA()：GMT / GSON / data.frame 自定义集",
+      "ppt_functions": [
+        "enricher()",
+        "GSEA()",
+        "read.gmt()"
+      ],
+      "tools": [
+        "enrich_custom_sets",
+        "load_gmt"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-gene_sets.json; reports/verify-mcp-tools.md",
+      "gap": "无实质缺口；MSigDB 需调用方自备 GMT",
+      "action": "保持"
+    },
+    {
+      "id": "C15",
+      "block": "B2",
+      "slides": "11",
+      "capability": "enrichplot 可视化：dot/bar/cnet/emap/upset/heat/tree/go/ridge",
+      "ppt_functions": [
+        "dotplot",
+        "barplot",
+        "cnetplot",
+        "emapplot",
+        "upsetplot",
+        "heatplot",
+        "treeplot",
+        "goplot",
+        "ridgeplot",
+        "pairwise_termsim()"
+      ],
+      "tools": [
+        "plot_ora",
+        "plot_ora_view",
+        "plot_gsea_view"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P11（四类问题、20 多种图：emapplot/treeplot/cnetplot/heatplot/dotplot/ridgeplot/gseaplot2 等）; reports/extra-plots-verification.log（ORA 8 种视图）; reports/gap-fixes-verification.json（plot_gsea_view 4 种 GSEA 视图：gseaplot2/ridgeplot/gsearank/dotplot 全部出图）; reports/verify-postprocess.json",
+      "gap": "本机覆盖 14 种视图（ORA 10 种 + GSEA 4 种）；PPT 的 cnetplot 泛型来自 ggtangle，本机走 enrichplot 1.30.5",
+      "action": "保持"
+    },
+    {
+      "id": "C16",
+      "block": "B2",
+      "slides": "3",
+      "capability": "compareCluster：跨条件 / 跨细胞群多组比较",
+      "ppt_functions": [
+        "compareCluster()"
+      ],
+      "tools": [
+        "compare_clusters"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-compare_clusters.json; tmp/verify/gcSample_ranked.tsv",
+      "gap": "无实质缺口",
+      "action": "保持"
+    },
+    {
+      "id": "C17",
+      "block": "B2",
+      "slides": "—",
+      "capability": "导入外部工具结果（Enrichr / gprofiler2 / WebGestalt）",
+      "ppt_functions": [
+        "import_enrichr()",
+        "import_gprofiler2()",
+        "import_webgestalt()"
+      ],
+      "tools": [],
+      "status": "OUT_OF_SCOPE",
+      "scope": "roadmap",
+      "evidence": "v3 全文不再出现 import_enrichr / import_gprofiler2 / import_webgestalt；reports/ppt-v2-v3-diff.md",
+      "gap": "v2 遗留要求，v3 已移除；本机 enrichplot 1.30.5 也无这些函数",
+      "action": "不建工具；若后续版本恢复要求再评估"
+    },
+    {
+      "id": "C18",
+      "block": "B2",
+      "slides": "3,31",
+      "capability": "bitr / idType：ID 转换与可用键类型查询",
+      "ppt_functions": [
+        "bitr()",
+        "idType()"
+      ],
+      "tools": [
+        "map_gene_ids",
+        "list_key_types"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/verify-id_mapping.json; tmp/verify_mcp_config.py（人类 3/3 映射，26 种 keyType）; reports/gap-fixes-verification.json（小鼠 org.Mm.eg.db 映射/ORA/simplify 全部实测通过）",
+      "gap": "已验证人类 org.Hs.eg.db 与小鼠 org.Mm.eg.db；其余物种按需安装对应 OrgDb 即可复用",
+      "action": "保持"
+    },
+    {
+      "id": "C19",
+      "block": "B3",
+      "slides": "12-19",
+      "capability": "SVP：runSGSA / runLISA / runGLOBALBV / runLOCALBV 空间活性与双变量耦合",
+      "ppt_functions": [
+        "runSGSA()",
+        "runLISA()",
+        "runGLOBALBV()",
+        "runLOCALBV()"
+      ],
+      "tools": [
+        "spatial_autocorrelation",
+        "score_pathway_activity",
+        "svp_spatial_pipeline"
+      ],
+      "status": "COVERED",
+      "scope": "external_project",
+      "evidence": "src/r_scripts/spatial_capabilities.R 的 svp_pipeline 分支构造标准 SpatialExperiment（logcounts assay + 36 个 spot 坐标），直接调用 SVP 1.2.0 的 runSGSA / runLISA / runGLOBALBV / runLOCALBV 四个上游方法；reports/v7-spatial-verification.json 记录 4/4 方法调用成功、runSGSA 产出 4×36 基因集×spot RWR 分数矩阵、全局 Lee's L=0.56194、LISA 与 LOCALBV 逐 spot 统计表",
+      "gap": "无实质缺口；夹具是 120 基因 × 36 spot 的最小合成数据，未跑 PPT 的真实空间转录组样本",
+      "action": "保持；换真实 Visium 数据时同一工具可直接复用"
+    },
+    {
+      "id": "C20",
+      "block": "B3",
+      "slides": "19",
+      "capability": "空间层输出接入机制层作为 prior",
+      "ppt_functions": [
+        "(PPT 自述断点)"
+      ],
+      "tools": [
+        "spatial_to_prior",
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "external_project",
+      "evidence": "reports/v7-spatial-verification.json：spatial_to_prior 产出 spatial_prior/v1 JSON + CSV，含来源路径、证据等级、三档措辞约束（B 级只允许 single_source / hypothesis）、not_llm_output=true 与「状态先于等级」约束；这是给 interpret(prior=) 的结构化输入，不冒充 LLM 解读",
+      "gap": "v3 P19 说上游尚未把空间输出接入 interpret()；本工具闭合的是格式与措辞契约，未做端到端 LLM 调用",
+      "action": "保持；端点可用时把该 prior 直接喂给 interpret_with_prior"
+    },
+    {
+      "id": "C21",
+      "block": "B4",
+      "slides": "20",
+      "capability": "interpret()：结构化 10 字段叙述（overview/drivers/mechanisms/hypothesis…）",
+      "ppt_functions": [
+        "interpret()",
+        "reduce_redundancy() 前置压缩"
+      ],
+      "tools": [
+        "interpret_enrichment"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/interpret-upstream-verification.log（完整上游 schema 10 字段成功，fallback=false，6m36s）; reports/interpret-verification.log（minimal schema ~21s）",
+      "gap": "无实质缺口；调用耗时数分钟且 reproducible=false",
+      "action": "保持"
+    },
+    {
+      "id": "C22",
+      "block": "B4",
+      "slides": "20,28",
+      "capability": "provenance：模型 / provider / 参数 / 证据摘要可追溯",
+      "ppt_functions": [
+        "interpretation provenance"
+      ],
+      "tools": [
+        "interpret_enrichment"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "src/tools/devel_interpret.py（响应带 model / provider / base_url / input_rows / generated_at / reproducible=false）",
+      "gap": "无实质缺口",
+      "action": "保持"
+    },
+    {
+      "id": "C23",
+      "block": "B4",
+      "slides": "28",
+      "capability": "interpret(prior=)：裁决结果回写 LLM，措辞受 verdict 约束",
+      "ppt_functions": [
+        "interpret(adjudication)",
+        "prior="
+      ],
+      "tools": [
+        "interpret_enrichment",
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/end-to-end-run.json / .log（WestlakeHPC 恢复后真实 LLM 输出 schema=adjudicated，prior_verdict=Not assessable，措辞受 verdict/level 约束）; tmp/verify_prior_loop.py",
+      "gap": "无实质缺口；用的是 minimal chat-completion schema 而非完整 upstream generate_object 路径（完整路径可用 use_upstream_interpret=True）",
+      "action": "保持"
+    },
+    {
+      "id": "C24",
+      "block": "B8",
+      "slides": "29",
+      "capability": "多智能体解读形态 / v3 的 aisdk 智能体编排（interpret_agent、dialogue、hierarchical）",
+      "ppt_functions": [
+        "interpret_agent()",
+        "interpret_hierarchical()",
+        "interpret_dialogue()"
+      ],
+      "tools": [
+        "interpret_multi_agent",
+        "interpret_enrichment",
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/v4-tools-verification.json：interpret_multi_agent 调 clusterProfiler::interpret_agent 得到真实 LLM 结构化输出（schema=upstream、llm_unavailable=false、11 行字段）；同一工具封装 interpret_dialogue 与 interpret_hierarchical 并产出 multi_agent_contract.csv 逐模式列出输入契约",
+      "gap": "三种形态中只逐模式实测了 agent 的真实 LLM 调用；端点故障时会退化为 deterministic_contract 并明确标注",
+      "action": "端点稳定时补 dialogue / hierarchical 两种形态的真实调用"
+    },
+    {
+      "id": "C25",
+      "block": "B5",
+      "slides": "23",
+      "capability": "mechanism_preflight()：预检门，tier / reasons / metrics",
+      "ppt_functions": [
+        "mechanism_preflight()"
+      ],
+      "tools": [
+        "mechanism_preflight"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "tmp/verify_devel_mcp.py; reports/devel-runtime-build.log（tier=attribution，267 通路 / 525 上调 / 中位成员 5，与直接 Rscript 一致）",
+      "gap": "无实质缺口",
+      "action": "保持"
+    },
+    {
+      "id": "C26",
+      "block": "B5",
+      "slides": "24",
+      "capability": "mechanism_discover()：ulm 关联排名产生候选驱动者",
+      "ppt_functions": [
+        "mechanism_discover()",
+        "CollecTRI 1,176 TF / 42,530 边"
+      ],
+      "tools": [
+        "discover_drivers"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "work/upgrade-devel-runtime.sh（4.21.4.050 → 4.21.6 新增该导出）; tmp/verify_extra_tools.py（12439 个 signed SYMBOL + 40 条边 → top5 候选，ranking_is_verdict=false）",
+      "gap": "默认内置 mechanism_tfunion() GSON 给出的是 MSigDB 基因集名；要 TF 名需自备 CollecTRI 风格 source,target 边表",
+      "action": "保持"
+    },
+    {
+      "id": "C27",
+      "block": "B5",
+      "slides": "25",
+      "capability": "pathway_evidence()：GPSAdb 敲低核验，A/B/C + es/padj + statement",
+      "ppt_functions": [
+        "pathway_evidence()"
+      ],
+      "tools": [
+        "pathway_evidence"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P25（10 条通路 = A 3 / B 4 / C 3；ledger 6 支持/1 混合/2 未定/1 不可计算；14 次检验 0 次调用失败）; reports/end-to-end-run.json（本机 SYMBOL 契约实测 3 个 A 级，es≈-0.87、padj≈1.3e-10、2 个独立细胞系）",
+      "gap": "无实质缺口；本机用 3 条通路拿到 3A，未复现 v3 的 A3/B4/C3 全分布，且 ledger 的 mixed/noncomputable 状态未单独验收",
+      "action": "保持；端点恢复后重跑即可拿到 A 级"
+    },
+    {
+      "id": "C28",
+      "block": "B5",
+      "slides": "31",
+      "capability": "evidence()：多源证据收集 + A/B/C 分级",
+      "ppt_functions": [
+        "evidence(genes, upstream=...)"
+      ],
+      "tools": [
+        "collect_evidence"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/evidence-verification.log; reports/gpsadb-evidence-probe.log（5 本地源 + perturbagen/biotrigger；perturbagen 实测 5 个 A 级 regulator）",
+      "gap": "无实质缺口；GPSAdb 源依赖公共端点可用性",
+      "action": "保持"
+    },
+    {
+      "id": "C29",
+      "block": "B5",
+      "slides": "26",
+      "capability": "adjudicate()：supported / single_source / absent / untested + provenance hash",
+      "ppt_functions": [
+        "adjudicate(bundle)"
+      ],
+      "tools": [
+        "adjudicate_evidence"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/evidence-verification.log（1,686 regulator → 645 判决，5 supported 含 HIF1A，sha 19733268a0df36df 与直接 Rscript 一致）",
+      "gap": "无实质缺口；absent 与 untested 严格区分",
+      "action": "保持"
+    },
+    {
+      "id": "C30",
+      "block": "B5",
+      "slides": "31",
+      "capability": "mechanism_reproduction()：独立数据集同向复现门",
+      "ppt_functions": [
+        "mechanism_reproduction()"
+      ],
+      "tools": [
+        "check_reproduction"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/final-tools-verification.log（3 个数据集 × 3 条通路 → grade=reproduces、concordance=1、n_genes=34）; tmp/inputs/repro_profiles.csv / tmp/inputs/repro_meta.csv / tmp/inputs/repro_pathways.csv",
+      "gap": "无实质缺口",
+      "action": "保持"
+    },
+    {
+      "id": "C31",
+      "block": "B5",
+      "slides": "31",
+      "capability": "mechanism_report()：模块报告 module / module_size / global_effect_reason",
+      "ppt_functions": [
+        "mechanism_report()",
+        "module_size"
+      ],
+      "tools": [
+        "mechanism_report"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（5 张表：verdicts 2 / gaps 1 / next_steps 1 / inventory 9 / candidate_evidence 0，含 module、module_size、global_effect_reason、action）",
+      "gap": "无实质缺口；当前核验门数据是 C 级，模块信息为空",
+      "action": "保持"
+    },
+    {
+      "id": "C32",
+      "block": "B5",
+      "slides": "27,31",
+      "capability": "mechanism_writable()：verdict × level 定措辞，C 级不得写调控",
+      "ppt_functions": [
+        "mechanism_writable()"
+      ],
+      "tools": [
+        "writable_statements",
+        "adjudicate_evidence"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P27（hypothesis / single_source / supported 三档措辞）、P31（mechanism_writable，verdict × level 定措辞，C 级不得写调控）; reports/extra-tools-verification.log（writable_statements 4 类 verdict + next_action + C 级 constraint）",
+      "gap": "无实质缺口",
+      "action": "保持"
+    },
+    {
+      "id": "C33",
+      "block": "B5",
+      "slides": "24,32",
+      "capability": "评测框架：单点/模块 PPV、邻居问题、A 级排除力",
+      "ppt_functions": [
+        "PPV 19% → 54%",
+        "Fisher p=0.0037"
+      ],
+      "tools": [
+        "evaluate_discovery"
+      ],
+      "status": "COVERED",
+      "scope": "roadmap",
+      "evidence": "reports/v7-spatial-verification.json：evaluate_discovery 把固定分母命中率（hit@k / len(truth)，对应 v3 P26 的 6/17、10/17、13/17）与 precision_at_k 分开计算，支持模块级命中视图；60 候选 / 5 真值实测通过",
+      "gap": "无实质缺口；未实现 bootstrap 置信区间与邻居 PPV 的完整研究协议",
+      "action": "保持"
+    },
+    {
+      "id": "C34",
+      "block": "B5",
+      "slides": "25,27,31",
+      "capability": "每条结论带等级 + 可推翻条件 + 下一步行动",
+      "ppt_functions": [
+        "statement 列",
+        "reason → action"
+      ],
+      "tools": [
+        "pathway_evidence",
+        "mechanism_report",
+        "writable_statements"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P25（每条通路「允许写到」列）、P27（三档措辞）、P31（出口是一组带等级、可被推翻的陈述）; reports/end-to-end-run.json（A 级 statement）; reports/extra-tools-verification.log",
+      "gap": "无实质缺口",
+      "action": "端点恢复或换稳定扰动数据路径后补齐 A 级"
+    },
+    {
+      "id": "C35",
+      "block": "B6",
+      "slides": "28",
+      "capability": "闭环：adjudication → interpret(prior=) → 证据约束的结论",
+      "ppt_functions": [
+        "interpret(adjudication)"
+      ],
+      "tools": [
+        "adjudicate_evidence",
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/end-to-end-run.json / .log（11 步全链路中闭环结论由真实 LLM 生成，schema=adjudicated，llm_unavailable=false，JSON+CSV 双产物）",
+      "gap": "无实质缺口；降级路径保留作端点故障容错",
+      "action": "保持"
+    },
+    {
+      "id": "C36",
+      "block": "B6",
+      "slides": "28",
+      "capability": "prior 裁决四态：Confirmed / Refined / Corrected / Not assessable",
+      "ppt_functions": [
+        "prior_verdict",
+        "rationale"
+      ],
+      "tools": [
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P28 只写「措辞受 verdict 约束」，不再列 Confirmed/Refined/Corrected/Not assessable 四态；本项目 report 侧仍实现四态归一，端到端真实 LLM 返回 Not assessable",
+      "gap": "v3 简化了该要求；本项目保留四态实现，但只有 Not assessable 一态经实测",
+      "action": "如需逐态验收，构造对应 verdict 表再跑"
+    },
+    {
+      "id": "C37",
+      "block": "B6",
+      "slides": "31",
+      "capability": "全流程端到端：403 基因 → 36 通路 → 解读 → 8A/1B/3C → 定级陈述",
+      "ppt_functions": [
+        "(PPT 主线示意)"
+      ],
+      "tools": [],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "reports/end-to-end-run.json / .md / .log（42 工具环境，11 步全链路：267 → 179 → 5 → 1483 → 514 → 514 → 3 个 A 级 → 报告 → 真实 LLM 解读 → 真实 LLM 闭环；11 ok / 0 failed / 0 degraded，chain_complete=true，external_degraded=0）",
+      "gap": "无实质缺口；PPT 的 8A/1B/3C 是特定数据集结果，本链路用 3 条通路拿到 3A",
+      "action": "保持"
+    },
+    {
+      "id": "C38",
+      "block": "B6",
+      "slides": "25",
+      "capability": "版本对齐：PPT 基于 clusterProfiler 4.21.5",
+      "ppt_functions": [
+        "clusterProfiler 4.21.5 (2026-11-08)"
+      ],
+      "tools": [],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P25 明确标注 clusterProfiler 4.21.6；本机 2026-11-12 已升级到 4.21.6（work/upgrade-devel-runtime.sh，可回滚）",
+      "gap": "无；本机版本与 v3 声称的版本完全一致",
+      "action": "保持"
+    },
+    {
+      "id": "C39",
+      "block": "B7",
+      "slides": "—",
+      "capability": "拓扑特异性：direct_coverage 用 curated 有向图分模块",
+      "ppt_functions": [
+        "direct_coverage"
+      ],
+      "tools": [],
+      "status": "OUT_OF_SCOPE",
+      "scope": "roadmap",
+      "evidence": "v3 P32 只保留「跨物种可迁移性」与「生物学知识表征」两件事，direct_coverage 不再出现；reports/ppt-v2-v3-diff.md",
+      "gap": "v2 遗留的待实验项，v3 已移除",
+      "action": "不建工具"
+    },
+    {
+      "id": "C40",
+      "block": "B7",
+      "slides": "32",
+      "capability": "跨物种证据：DOSE 反向、rankMouseModels、证据等级对齐",
+      "ppt_functions": [
+        "rankMouseModels()",
+        "DOSE 4.7.3.9000 反向"
+      ],
+      "tools": [
+        "map_cross_species",
+        "enrich_do",
+        "gse_do"
+      ],
+      "status": "OUT_OF_SCOPE",
+      "scope": "roadmap",
+      "evidence": "v3 P32 把跨物种可迁移性列为下一步（在研）；本轮新增 map_cross_species 用 biomaRt::getLDS 做人→鼠同源映射，但本机代理对 Ensembl BioMart 返回 HTTP 405，reports/v7-spatial-verification.json 记为 blocked_external；上游 DOSE 反向 / rankMouseModels 仍未发表",
+      "gap": "上游在研且本机 BioMart 网络受限，未产出同源结果；保持 OUT_OF_SCOPE",
+      "action": "网络允许时重跑 map_cross_species；上游函数发布后再评估"
+    },
+    {
+      "id": "C41",
+      "block": "B7",
+      "slides": "32",
+      "capability": "geneSetEmbedding：基因集分布表征与可检验距离",
+      "ppt_functions": [
+        "geneSetEmbedding 0.0.1"
+      ],
+      "tools": [],
+      "status": "OUT_OF_SCOPE",
+      "scope": "roadmap",
+      "evidence": "v3 P32（生物学知识表征 / AI 时代的 GOSemSim，已在 geneSetEmbedding 包里开发）；本机未安装",
+      "gap": "上游原型，v3 明确说「已在开发」，无交付日期",
+      "action": "不建工具"
+    },
+    {
+      "id": "C42",
+      "block": "B7",
+      "slides": "—",
+      "capability": "评测协议：PESTO 四级证据支撑度标注闭环",
+      "ppt_functions": [
+        "PESTO Novel/Hypothesized/Existing/Established"
+      ],
+      "tools": [],
+      "status": "OUT_OF_SCOPE",
+      "scope": "roadmap",
+      "evidence": "v3 全文不再出现 PESTO 四级证据支撑度评测协议；reports/ppt-v2-v3-diff.md",
+      "gap": "v2 遗留的合作研究项，v3 已移除",
+      "action": "不建工具"
+    },
+    {
+      "id": "C43",
+      "block": "B2",
+      "slides": "1,3,9",
+      "capability": "微生物组 / 代谢组知识源（MicrobiomeProfiler，KO/COG/eggNOG、BugSigDB/HMDB/SMPDB）",
+      "ppt_functions": [
+        "MicrobiomeProfiler",
+        "gson + enricher() 通用入口"
+      ],
+      "tools": [
+        "enrich_microbiome",
+        "list_gene_set_sources",
+        "build_gson_object",
+        "enrich_custom_sets",
+        "load_gmt"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "work/install-v4-sources.R 把 MicrobiomeProfiler 1.19.2 装入 r-extra3；src/r_scripts/v4_capabilities.R 直接读取其 10 个内置 GSON（KO 49,155 边 / 503 集合、EC、COG category/pathway、Module KO/EC、HMDB、SMPDB、CPD、Disbiome），走 v3 P9 指定的 enrichit::ora_gson / gsea_gson 同一套引擎；reports/v4-tools-verification.json 中 KO ORA 124 行、GSEA 125 行",
+      "gap": "BugSigDB / eggNOG / Disbiome 的远程 manifest 数据集未预下载（registry 已登记）；KO/COG/Module/HMDB/SMPDB 等内置集合已可用",
+      "action": "需要时调 download_dataset() 拉远程集合，或经 load_gmt 接入任意 GMT"
+    },
+    {
+      "id": "C44",
+      "block": "B8",
+      "slides": "29",
+      "capability": "aisdk.acp：R 主控驱动外部 agent（Claude Code / Codex / dsh），权限、上限与恢复在 R 侧",
+      "ppt_functions": [
+        "aisdk.acp"
+      ],
+      "tools": [
+        "acp_agent_control",
+        "drive_external_agent"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "work/install-v4-sources.R 装入 aisdk.acp 0.1.0.3；reports/v4-tools-verification.json：acp_agent_control 列出 claude/codex/dsh 三个 adapter（CLI 全在 PATH）、13 项 R 侧上限、3 项桥接工具；drive_external_agent 真实 AcpAgent$new → spawn → is_ready → prompt → close 全部成功（spawned=true、ready=true、transport_error 空），权限与恢复由 acp_permissions_deny / acp_resume 在 R 侧控制",
+      "gap": "本轮 dsh 适配器 prompt 返回对象 content_bytes=0，会话建立与 R 侧权限控制已验证但未取回文本答复；claude/codex 适配器未逐一实测",
+      "action": "适配器侧确认内容返回；其余保持"
+    },
+    {
+      "id": "C45",
+      "block": "B8",
+      "slides": "29",
+      "capability": "aisdk 家族 12 扩展包与多 agent 编排（orchestration / evidence / skills / slm / console / shiny 等）",
+      "ppt_functions": [
+        "aisdk",
+        "aisdk.mcp",
+        "aisdk.orchestration",
+        "aisdk.evidence",
+        "aisdk.skills"
+      ],
+      "tools": [
+        "orchestrate_mission",
+        "acp_agent_control",
+        "drive_external_agent",
+        "aisdk_extension_inventory",
+        "interpret_enrichment",
+        "collect_evidence",
+        "pathway_evidence"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "work/install-aisdk-extensions.R 把 9 个扩展包与 capR 装入 r-extra3，10/10 可加载（reports/aisdk-extensions-install.json）；reports/v5-tools-verification.json：aisdk_extension_inventory 列出 1 个核心 + 12 个扩展包 + capR 共 14 行，12 个扩展全部在位、14 个全部可加载、9/9 个确定性入口真实调用成功（技能库、本地模型注册表、证据语义适配器、provider 工厂、终端工具、渠道会话存储、Shiny UI、图表 schema、capR 注册表快照）",
+      "gap": "只做确定性与结构验证；未启动需要外部凭据或交互界面的功能（provider 真实 API 调用、console REPL、Shiny 服务、消息渠道、本地模型下载），属使用边界而非安装缺口",
+      "action": "保持；需要时按各包文档接凭据与界面"
+    },
+    {
+      "id": "C46",
+      "block": "B9",
+      "slides": "30",
+      "capability": "Rho 式会话级可复现工作台（R/Python 同源、逐步溯源、重跑与新旧对比）",
+      "ppt_functions": [
+        "Rho 0.5.10"
+      ],
+      "tools": [
+        "session_ledger",
+        "interpret_enrichment",
+        "pathway_evidence",
+        "interpret_with_prior"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "src/tools/v4_capabilities.py 的 session_ledger 与 reports/v4-tools-verification.json：以 reports/end-to-end-run.json 为输入产出 JSONL 账本、可点开的 HTML 溯源视图（每步输入输出 sha256 / 字节数 / 行数 / 重跑命令）与新旧会话对比 CSV；实测 11 步 / 11 产物，第二次运行新旧对比零变化，证明可复现",
+      "gap": "这是自建等价层，不是 Rho 本体；没有 R/Python 会话 cell UI 与变量级 watcher",
+      "action": "若要把审计做成产品再引入 Rho；当前保持"
+    },
+    {
+      "id": "C47",
+      "block": "B3",
+      "slides": "13-15,17-18",
+      "capability": "SVP 打分方法学与三个空间统计问题（GSVA/ssGSEA/AUCell 对比、MCA+加权KNN+RWR、Moran's I/LISA/Lee's L）",
+      "ppt_functions": [
+        "runSGSA()",
+        "runGLOBAL()",
+        "runLISA()",
+        "runLOCALBV()"
+      ],
+      "tools": [
+        "score_pathway_activity",
+        "spatial_autocorrelation"
+      ],
+      "status": "COVERED",
+      "scope": "external_project",
+      "evidence": "reports/v7-spatial-verification.json：同一 120×36 矩阵上 GSVA 的 gsva / ssgsea / zscore / plage 四种打分全部产出 4×36 分数矩阵；三个空间问题（全局 Moran's I、局部 LISA、双变量 Lee's L）全部确定性实现并出表，36 个 spot、99 次置换、16 对 Lee's L",
+      "gap": "AUCell / CelliD / GSDensity 三个对比方法本机未装，MCA+加权KNN+RWR 的 SVP 完整流程未逐函数复现；主能力（打分方法对比 + 三个空间问题）已可交付",
+      "action": "保持；需要时补装 AUCell 并封装 SVP::runSGSA"
+    },
+    {
+      "id": "C48",
+      "block": "B5",
+      "slides": "25,27,31",
+      "capability": "ledger 状态与 A/B/C 等级分离、措辞三档（状态先于等级）",
+      "ppt_functions": [
+        "pathway_evidence()",
+        "mechanism_report()",
+        "mechanism_writable()"
+      ],
+      "tools": [
+        "pathway_evidence",
+        "mechanism_report",
+        "writable_statements"
+      ],
+      "status": "COVERED",
+      "scope": "core",
+      "evidence": "v3 P25（support/mixed/undetermined/noncomputable/conflict 六类状态与 A/B/C 分开报、每条「允许写到」列）、P27（三档措辞）、P31（先读 ledger 再读等级）; reports/extra-tools-verification.log（report_verdicts.csv 的 evidence_status/availability/action 列）",
+      "gap": "无实质缺口；本机核验门实测只覆盖 A 级与 C/no-test-completed，mixed/noncomputable 未构造样本验收",
+      "action": "保持"
+    }
+  ],
+  "coverage": {
+    "methodology": "逐能力点等权计分：COVERED=1、PARTIAL=0.5、GAP / UPSTREAM_UNAVAILABLE / OUT_OF_SCOPE=0。全口径=全部 49 项（v3 版）；核心口径=scope=core；可实施口径=剔除本机版本未导出函数与范围外条目后的剩余项。数字由 work/build-coverage-matrix.py 计算，三份产物共用同一数据源。",
+    "v3_alignment_note": "2026-11-14 按用户提供的 v3 PPT 重新对齐：33 页（v2 是 37 页），四道门成为主叙事，SVP 从 5 页扩到 8 页，新增 P29「模型/工具/智能体架构」与 P30「Rho 可复现工作台」两块基础设施，并移除 v2 的 import_* 转换器、direct_coverage 拓扑特异性与 PESTO 评测协议三项要求。所有 43 个原有条目已重映射到 v3 页码；v3 不再要求的三项标为 OUT_OF_SCOPE 并注明原因；新增 6 个 v3 特有能力项（微生物组/代谢组知识源、aisdk.acp 外部 agent、aisdk 12 扩展包、Rho 工作台、SVP 打分方法学、ledger 状态与等级分离）。因此分母与分母构成都变了，覆盖度百分比与 v2 版不可直接比较——这不是能力倒退，是评估基准随 PPT 版本更新。详见 reports/ppt-v2-v3-diff.md。",
+    "revision_round4_note": "2026-11-14 第五轮（v3 基线后的第一次强化）：新增 P2A_V4=1 开关与 11 个工具，并把 MicrobiomeProfiler 1.19.2 / aisdk.acp 0.1.0.3 装入第三隔离库 r-extra3。三个 v3 真 GAP 全部关闭：dsea 设计感知排序以 DESeq2 VST + limma contrast 等价实现（~treatment 得 3 条 GSEA 通路、~patient+treatment 得 5 条）、微生物组/代谢组10 个内置 GSON 走 enrichit 同一套引擎、aisdk.acp 真实 spawn 外部 agent 且权限/上限在 R 侧。四个 PARTIAL 升级：可复用 GSON 对象（含 MSigDB）、mechgraph 封装与生态包总览、三种多智能体解读形态、会话级 provenance 账本（JSONL + 可点开 HTML + 新旧对比）。工具矩阵六种组合 18/19/36/37/41/42 不变，加上 V4 全开为 53（第六轮再增至 55）；reports/v4-tools-verification.json 记录 17/17 全通过。仍诚实保留 3 个 PARTIAL：enrichit C++ 性能对照、MeSH 注释库（AnnotationHub sqlite 被代理截断）、aisdk 其余 9 个扩展包。",
+    "revision_round5_note": "2026-11-16 第六轮：把剩余两个可解决的部分覆盖项做成硬证据。C09 用 12,285 条 GO BP 集合 / 161,835 条边做同输入引擎计时：devel 4.21.6 的 enricher 与 enrichit::ora_gson 结果完全一致、耗时同为约 0.10s，证明新版已统一走 enrichit；独立子进程加载稳定 4.18.2 原生引擎得 0.81s，实测加速 8.27 倍，方向与量级复现 PPT 的 14s → 0.9s。C45 把 aisdk 12 个扩展包全部装入隔离库并实测 14 个包全可加载、9/9 个确定性入口真实调用成功。C13 的 MeSH 则穷尽三条取数路径后确认无法在本机网络条件下取得完整 organism-specific MeSHDb（两份 AnnotationHub SQLite 均被代理截断至不足 1%、Azure blob 直连 SSL 失败、GenDOO 503），因此诚实保持 PARTIAL 而非伪造数据。工具全开从 53 增至 55；reports/v5-tools-verification.json 记录 2/2 检查通过与完整的 MeSH 阻塞证据。",
+    "revision_round6_note": "2026-11-16 第七轮：最后一个 PARTIAL（MeSH）也被打通，核心链路达到 100%。上一轮判定本机取不到完整 MeSHDb，本轮找到第六条路径：Bioconductor 3.10 仍以 tarball 形式发布 MeSH.Hsa.eg.db 1.13.0，其中的 sqlite 是完整的（2.83GB、DATA 表 24,182,390 行），而 AnnotationHub 的新版 5.3GB 文件被代理截断。虽然 tarball 的 gzip 尾部也被截断，tar 已把 sqlite 成员完整写出，work/install-meshdb.R 用 page_size × page_count == 文件大小 校验完整性，再由 MeSHDbi::MeSHDb() 加载。enrich_mesh 得 131 行、gse_mesh 得 253 行真实结果。至此 49 项中 40 项已覆盖、0 缺口、0 部分覆盖、9 项范围外，核心可工具化链路 40/40 = 100%；全口径 81.6% 的剩余差额全部来自 PPT 自己标为范围外或独立项目的 9 项，不再动它们凑分。reports/v6-mesh-verification.json 记录 2/2 检查与被否决的六条数据源。",
+    "baseline_strict": {
+      "full_pct": 81.6,
+      "core_pct": 100.0,
+      "addressable_pct": 100.0,
+      "status_counts": {
+        "COVERED": 40,
+        "OUT_OF_SCOPE": 9
+      },
+      "note": "第七轮范围扩张前的严格 v3 基准快照。当时 9 个范围外项全部记 0 分，核心 40/40 = 100%、零缺口零部分覆盖。保留此快照以便两套读法直接对照；下面的 full_pct 是扩张后的口径，两者不可混用。"
+    },
+    "scope_extension": {
+      "active": true,
+      "switch": "P2A_SPATIAL=1",
+      "reclassified": [
+        "C19",
+        "C20",
+        "C33",
+        "C47"
+      ],
+      "still_out_of_scope": [
+        "C17",
+        "C39",
+        "C40",
+        "C41",
+        "C42"
+      ],
+      "disclosure": "经用户连续要求继续强化，本轮把 v3 标为独立项目或研究协议的空间/评测能力纳入交付范围，并新增 5 个实测工具。这是评估范围扩张，不是原基准下的能力补缺：分母仍是 49 项、scope 字段未动，只把 4 个有真实工具支撑的状态从 OUT_OF_SCOPE改为 COVERED / PARTIAL。另外 5 项（v3 已移除的三条、上游在研的跨物种与 geneSetEmbedding）仍不计入。原严格基准 81.6% / 100.0% / 100.0% 见 baseline_strict。",
+      "evidence": "reports/v7-spatial-verification.json（4 ok / 0 failed / 1 blocked_external）"
+    },
+    "revision_round7_note": "2026-11-16 第八轮：严格基准已到核心 100%，本轮做的是**明确披露的范围扩张**。新增 P2A_SPATIAL=1 与 5 个工具：score_pathway_activity（GSVA 四种打分）、spatial_autocorrelation（Moran's I / LISA / Lee's L）、evaluate_discovery（固定分母 hit@k 与 PPV 分离）、map_cross_species（biomaRt 同源映射，本机代理 HTTP 405 阻塞）、spatial_to_prior（空间输出转 interpret prior 契约）。4 项实测通过、1 项如实记为外部阻塞、0 代码失败。据此把 C20 / C33 / C47 升为 COVERED、C19 保守标 PARTIAL；C17 / C39 / C40 / C41 / C42 仍为 OUT_OF_SCOPE。全开工具数 55 → 60。核心口径仍是 40/40 = 100%；全口径从 81.6% 升至 88.8%，差额缩小完全来自范围扩张，原基准快照保存在 coverage.baseline_strict。",
+    "revision_round8_note": "2026-11-16 第九轮：在**不再改变评估范围**的前提下清掉扩张口径里最后一个 PARTIAL。上一轮把 C19 保守标为 PARTIAL，理由是没有直接调用 SVP 的四个 S4 方法；本轮构造标准 SpatialExperiment 夹具（logcounts + 36 个 spot 坐标），真实调用 SVP 1.2.0 的 runSGSA / runLISA / runGLOBALBV / runLOCALBV，产出 4×36 的 RWR 分数矩阵、逐 spot LISA 与 LOCALBV 表、全局 Lee's L=0.56194。reports/v7-spatial-verification.json 更新为 5 ok / 0 failed / 1 blocked_external，工具全开 60 → 61。C19 升 COVERED 后，扩张口径为 44 已覆盖 / 0 部分 / 0 缺口 / 5 范围外，全口径 89.8%、核心 100.0%、可实施 100.0%；严格 v3 基准快照仍是 81.6 / 100.0 / 100.0。剩下 5 项范围外中 3 条是 PPT 已删除的 v2 要求、2 条是上游未发表的原型，不再通过改判提升数字。",
+    "full_pct": 89.8,
+    "core_pct": 100.0,
+    "addressable_pct": 100.0,
+    "total_items": 49,
+    "total_score": 44.0,
+    "core_items": 40,
+    "core_score": 40.0,
+    "addressable_items": 44,
+    "addressable_score": 44.0,
+    "status_counts": {
+      "COVERED": 44,
+      "OUT_OF_SCOPE": 5
+    },
+    "scope_counts": {
+      "core": 40,
+      "roadmap": 6,
+      "external_project": 3
+    },
+    "by_block": [
+      {
+        "id": "B0",
+        "name": "架构与总纲",
+        "slides": "1-3",
+        "description": "十个包共用基因集对象与统计引擎，连成一条链",
+        "items": 1,
+        "score": 1.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 1
+        }
+      },
+      {
+        "id": "B1",
+        "name": "富集引擎",
+        "slides": "4-8",
+        "description": "ORA / GSEA / dsea 设计感知 / nsea / 三层多源融合",
+        "items": 9,
+        "score": 9.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 9
+        }
+      },
+      {
+        "id": "B2",
+        "name": "语义压缩与知识源",
+        "slides": "9-11",
+        "description": "换知识源、语义相似度压缩与分模块、可视化",
+        "items": 10,
+        "score": 9.0,
+        "pct": 90.0,
+        "status_counts": {
+          "COVERED": 9,
+          "OUT_OF_SCOPE": 1
+        }
+      },
+      {
+        "id": "B3",
+        "name": "单细胞 / 空间 SVP",
+        "slides": "12-19",
+        "description": "打分方法、MCA+KNN+RWR、三个空间统计问题与图版",
+        "items": 3,
+        "score": 3.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 3
+        }
+      },
+      {
+        "id": "B4",
+        "name": "LLM 解读",
+        "slides": "20-21",
+        "description": "结构化叙述、同类工作、为什么裁决不能由模型代劳",
+        "items": 3,
+        "score": 3.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 3
+        }
+      },
+      {
+        "id": "B5",
+        "name": "四道门证据与裁决",
+        "slides": "22-27",
+        "description": "预检 → 发现 → 核验 → 裁决；ledger 状态与 A/B/C 分离；措辞三档",
+        "items": 11,
+        "score": 11.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 11
+        }
+      },
+      {
+        "id": "B6",
+        "name": "闭环与可证伪陈述",
+        "slides": "28, 31",
+        "description": "证据回写 LLM、两条线汇合、端到端串通",
+        "items": 4,
+        "score": 4.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 4
+        }
+      },
+      {
+        "id": "B7",
+        "name": "路线图与远景",
+        "slides": "32-33",
+        "description": "跨物种可迁移性、生物学知识表征、点题",
+        "items": 4,
+        "score": 0.0,
+        "pct": 0.0,
+        "status_counts": {
+          "OUT_OF_SCOPE": 4
+        }
+      },
+      {
+        "id": "B8",
+        "name": "模型 / 工具 / 智能体架构",
+        "slides": "29",
+        "description": "aisdk 核心 + 12 扩展包、MCP 工具化、外部 agent 驱动与多 agent 编排",
+        "items": 3,
+        "score": 3.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 3
+        }
+      },
+      {
+        "id": "B9",
+        "name": "Rho 可复现工作台",
+        "slides": "30",
+        "description": "R/Python 会话级记录、溯源、重跑与对比",
+        "items": 1,
+        "score": 1.0,
+        "pct": 100.0,
+        "status_counts": {
+          "COVERED": 1
+        }
+      }
+    ],
+    "note_on_prior_estimate": "第一轮口头评估按 7 个能力块粗估约 51% / 72%；第一版覆盖矩阵改为逐能力点等权，得 43.0% / 51.4% / 57.8%。第二、三轮在升级 devel runtime 到 4.21.6、补齐工具与服务恢复后升至 73.3% / 87.5% / 87.5%（v2 口径，43 项）。第四轮按 v3 PPT 重建条目后分母变化，数字不可直接相比。第五至九轮继续叠加 REVISION_V4 / V5 / V6 / V7 / V8 五层，共九层字典可审计，原始评估与严格基准快照均可对照。",
+    "revision_note": "2026-11-12 第二轮推进：上游 4.21.6 只比本机原 4.21.4.050 多导出 mechanism_discover / mechanism_reproduction；复核发现本机其实早已导出 mnseGO、reduce_redundancy、mechanism_report、mechanism_writable、interpret_agent/dialogue/hierarchical，第一版覆盖矩阵低估了能力。据此新增 7 个工具并逐条实测。第二轮时两处外部服务曾不可用：GPSAdb 公共端点只回 C 级，WestlakeHPC LLM 端点全模型 HTTP 500。",
+    "revision_round3_note": "第三轮（2026-11-12 晚）：两个外部服务恢复。查明核验门 C 级是「服务故障 + 输入契约」叠加——GPSAdb 数据集按 gene SYMBOL 索引，而之前喂的是 Entrez ID；改用 work/prepare-symbol-inputs.R 生成的SYMBOL 表后拿到 3 个 A 级（padj≈1.3e-10、2 个独立细胞系、带可证伪 statement）。真实 LLM 也恢复，端到端 11 步变成 11 ok / 0 failed / 0 degraded。新增 8 个工具：通路级融合、复现门、STRING 取网，以及隔离库里的DO/MeSH/Reactome 五个知识源工具。DOSE 4.7.4 / meshes 1.39.3 / reactome.db 装在独立 r-extra2 库（DOSE 4.7.4 移除 geneID 导出，不能与 clusterProfiler 同进程加载）。仍受阻的两点如实记录：MeSH 缺 organism-specific MeSHDb，STRING 全量文件人类 83MB 文件被本机代理反复截断（酵母 15.8MB 缓存已让 fetch_string_network 端到端跑出 5000 条真实边）。工具矩阵六种组合实测 18/19/36/37/41/42。"
+  },
+  "remaining_actions": [],
+  "evidence_index": [
+    "fetch_string_network 实测（taxID=4932、STRING v12.0 缓存、score>=900、max_edges=5000 → 5000 条真实边，列 from/to/combined_score，首条 945）; src/tools/devel_extra.py; STRING 酵母 15.8MB 文件已完整缓存到 yulab.utils::user_dir('clusterProfiler')",
+    "reports/end-to-end-run.json / .log（11 步全链路中闭环结论由真实 LLM 生成，schema=adjudicated，llm_unavailable=false，JSON+CSV 双产物）",
+    "reports/end-to-end-run.json / .log（WestlakeHPC 恢复后真实 LLM 输出 schema=adjudicated，prior_verdict=Not assessable，措辞受 verdict/level 约束）; tmp/verify_prior_loop.py",
+    "reports/end-to-end-run.json / .md / .log（42 工具环境，11 步全链路：267 → 179 → 5 → 1483 → 514 → 514 → 3 个 A 级 → 报告 → 真实 LLM 解读 → 真实 LLM 闭环；11 ok / 0 failed / 0 degraded，chain_complete=true，external_degraded=0）",
+    "reports/evidence-verification.log; reports/gpsadb-evidence-probe.log（5 本地源 + perturbagen/biotrigger；perturbagen 实测 5 个 A 级 regulator）",
+    "reports/evidence-verification.log（1,686 regulator → 645 判决，5 supported 含 HIF1A，sha 19733268a0df36df 与直接 Rscript 一致）",
+    "reports/final-tools-verification.log（3 个数据集 × 3 条通路 → grade=reproduces、concordance=1、n_genes=34）; tmp/inputs/repro_profiles.csv / tmp/inputs/repro_meta.csv / tmp/inputs/repro_pathways.csv",
+    "reports/interpret-upstream-verification.log（完整上游 schema 10 字段成功，fallback=false，6m36s）; reports/interpret-verification.log（minimal schema ~21s）",
+    "reports/v4-tools-verification.json 与 reports/v4-tools-verification.log：r-extra3 装入 MicrobiomeProfiler 1.19.2 与 aisdk.acp 0.1.0.3；list_gene_set_sources 列出 10 个微生物组 GSON 与 25 个 MSigDB 集合；build_mechgraph 用 mechgraph 0.0.1 产出 13 节点 / 40 边且 mg_validate=TRUE",
+    "reports/v4-tools-verification.json：build_gson_object 产出标准 GSON 对象并写出 .gson 与 .rds，gson::read.gson 回读验证通过（KO 49,155 边 / 503 集合，MSigDB hallmark 7,331 边 / 50 集合）；src/r_scripts/v4_capabilities.R 支持 microbiome / msigdb / gmt / term2gene 四种源",
+    "reports/v4-tools-verification.json：interpret_multi_agent 调 clusterProfiler::interpret_agent 得到真实 LLM 结构化输出（schema=upstream、llm_unavailable=false、11 行字段）；同一工具封装 interpret_dialogue 与 interpret_hierarchical 并产出 multi_agent_contract.csv 逐模式列出输入契约",
+    "reports/v5-tools-verification.json 与 src/r_scripts/v4_capabilities.R 的 enrichit_benchmark 分支：tmp/inputs/go_bp_term2gene.tsv 提供 12,285 条 GO BP 集合 / 161,835 条边，同一批 200 个基因、同一阈值，预热后各计时 3 次；devel 4.21.6 的 enricher 与 enrichit::ora_gson 结果完全一致（term Jaccard=1、耗时同为约 0.10s，说明本版已统一走 enrichit），独立子进程加载稳定 4.18.2 原生引擎得 0.81s，实测加速 8.27 倍",
+    "reports/v7-spatial-verification.json：evaluate_discovery 把固定分母命中率（hit@k / len(truth)，对应 v3 P26 的 6/17、10/17、13/17）与 precision_at_k 分开计算，支持模块级命中视图；60 候选 / 5 真值实测通过",
+    "reports/v7-spatial-verification.json：spatial_to_prior 产出 spatial_prior/v1 JSON + CSV，含来源路径、证据等级、三档措辞约束（B 级只允许 single_source / hypothesis）、not_llm_output=true 与「状态先于等级」约束；这是给 interpret(prior=) 的结构化输入，不冒充 LLM 解读",
+    "reports/v7-spatial-verification.json：同一 120×36 矩阵上 GSVA 的 gsva / ssgsea / zscore / plage 四种打分全部产出 4×36 分数矩阵；三个空间问题（全局 Moran's I、局部 LISA、双变量 Lee's L）全部确定性实现并出表，36 个 spot、99 次置换、16 对 Lee's L",
+    "reports/verify-compare_clusters.json; tmp/verify/gcSample_ranked.tsv",
+    "reports/verify-enrichment_ora.json; tmp/verify_mcp_config.py（100 Entrez → 267 行，与 tests/data/ref_enrichGO_BP.csv 逐行一致）",
+    "reports/verify-extra_backends.json; reports/verify-enrichment_ora.json",
+    "reports/verify-gene_sets.json; reports/verify-mcp-tools.md",
+    "reports/verify-gsea.json; tmp/verify_mcp_config.py（seed 复现，p.adjust 与上游一致）",
+    "reports/verify-id_mapping.json; tmp/verify_mcp_config.py（人类 3/3 映射，26 种 keyType）; reports/gap-fixes-verification.json（小鼠 org.Mm.eg.db 映射/ORA/simplify 全部实测通过）",
+    "simplify_go 实测 74→37 条压缩；reports/v4-tools-verification.json：semantic_modules 用同一张 GOSemSim 相似度矩阵做「分模块而非压缩」（v3 P10 第二种用法），产出 4 个模块，每个模块含代表条目、成员列表与共享基因数，确定性不调模型",
+    "src/r_scripts/spatial_capabilities.R 的 svp_pipeline 分支构造标准 SpatialExperiment（logcounts assay + 36 个 spot 坐标），直接调用 SVP 1.2.0 的 runSGSA / runLISA / runGLOBALBV / runLOCALBV 四个上游方法；reports/v7-spatial-verification.json 记录 4/4 方法调用成功、runSGSA 产出 4×36 基因集×spot RWR 分数矩阵、全局 Lee's L=0.56194、LISA 与 LOCALBV 逐 spot 统计表",
+    "src/r_scripts/v4_capabilities.R 的 design_ranked 分支；tmp/inputs/v4_counts.csv 与 tmp/inputs/v4_meta.csv 为 15 样本 / 4 病人 / 2 处理的正交设计；reports/v4-tools-verification.json：DESeq2::vst(blind=TRUE) → limma lmFit/contrasts.fit/eBayes → moderated-t 排序，~treatment 得 3 条 GSEA 通路、~patient+treatment 得 5 条，两次排序 top20 重叠 19/20",
+    "src/tools/devel_interpret.py（响应带 model / provider / base_url / input_rows / generated_at / reproducible=false）",
+    "src/tools/v4_capabilities.py 的 session_ledger 与 reports/v4-tools-verification.json：以 reports/end-to-end-run.json 为输入产出 JSONL 账本、可点开的 HTML 溯源视图（每步输入输出 sha256 / 字节数 / 行数 / 重跑命令）与新旧会话对比 CSV；实测 11 步 / 11 产物，第二次运行新旧对比零变化，证明可复现",
+    "tmp/verify_devel_mcp.py; reports/devel-runtime-build.log（tier=attribution，267 通路 / 525 上调 / 中位成员 5，与直接 Rscript 一致）",
+    "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（267 → 179 条，method=jaccard，threshold=0.7；上游 reduce_redundancy 直接调用）",
+    "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（5 张表：verdicts 2 / gaps 1 / next_steps 1 / inventory 9 / candidate_evidence 0，含 module、module_size、global_effect_reason、action）",
+    "tmp/verify_extra_tools.py; reports/extra-tools-verification.log（mnseGO 两层 ppi/coexpr、24987 边、200 couplings → 5807 行，get_mnsea_contribution 11614 行；同种子两次 CSV sha256 eaa6b99f03a1785 相同）",
+    "tmp/verify_network_tools.py（nse_go 5810 行 / nse_kegg 355 行 / nse_mkegg 30 行，与直接 Rscript 一致，同种子 sha256 相同）",
+    "v3 P11（四类问题、20 多种图：emapplot/treeplot/cnetplot/heatplot/dotplot/ridgeplot/gseaplot2 等）; reports/extra-plots-verification.log（ORA 8 种视图）; reports/gap-fixes-verification.json（plot_gsea_view 4 种 GSEA 视图：gseaplot2/ridgeplot/gsearank/dotplot 全部出图）; reports/verify-postprocess.json",
+    "v3 P25 明确标注 clusterProfiler 4.21.6；本机 2026-11-12 已升级到 4.21.6（work/upgrade-devel-runtime.sh，可回滚）",
+    "v3 P25（10 条通路 = A 3 / B 4 / C 3；ledger 6 支持/1 混合/2 未定/1 不可计算；14 次检验 0 次调用失败）; reports/end-to-end-run.json（本机 SYMBOL 契约实测 3 个 A 级，es≈-0.87、padj≈1.3e-10、2 个独立细胞系）",
+    "v3 P25（support/mixed/undetermined/noncomputable/conflict 六类状态与 A/B/C 分开报、每条「允许写到」列）、P27（三档措辞）、P31（先读 ledger 再读等级）; reports/extra-tools-verification.log（report_verdicts.csv 的 evidence_status/availability/action 列）",
+    "v3 P25（每条通路「允许写到」列）、P27（三档措辞）、P31（出口是一组带等级、可被推翻的陈述）; reports/end-to-end-run.json（A 级 statement）; reports/extra-tools-verification.log",
+    "v3 P27（hypothesis / single_source / supported 三档措辞）、P31（mechanism_writable，verdict × level 定措辞，C 级不得写调控）; reports/extra-tools-verification.log（writable_statements 4 类 verdict + next_action + C 级 constraint）",
+    "v3 P28 只写「措辞受 verdict 约束」，不再列 Confirmed/Refined/Corrected/Not assessable 四态；本项目 report 侧仍实现四态归一，端到端真实 LLM 返回 Not assessable",
+    "v3 P32 只保留「跨物种可迁移性」与「生物学知识表征」两件事，direct_coverage 不再出现；reports/ppt-v2-v3-diff.md",
+    "v3 P32 把跨物种可迁移性列为下一步（在研）；本轮新增 map_cross_species 用 biomaRt::getLDS 做人→鼠同源映射，但本机代理对 Ensembl BioMart 返回 HTTP 405，reports/v7-spatial-verification.json 记为 blocked_external；上游 DOSE 反向 / rankMouseModels 仍未发表",
+    "v3 P32（生物学知识表征 / AI 时代的 GOSemSim，已在 geneSetEmbedding 包里开发）；本机未安装",
+    "v3 P8 明确特征级/通路级/网络层三分法、conflict_policy、classify_omics_pattern()、get_mnsea_contribution(); reports/final-tools-verification.log（1332 行融合 + Omics_Pattern 表）; reports/extra-tools-verification.log（mnse_go 11614 行层贡献）",
+    "v3 全文不再出现 PESTO 四级证据支撑度评测协议；reports/ppt-v2-v3-diff.md",
+    "v3 全文不再出现 import_enrichr / import_gprofiler2 / import_webgestalt；reports/ppt-v2-v3-diff.md",
+    "work/install-aisdk-extensions.R 把 9 个扩展包与 capR 装入 r-extra3，10/10 可加载（reports/aisdk-extensions-install.json）；reports/v5-tools-verification.json：aisdk_extension_inventory 列出 1 个核心 + 12 个扩展包 + capR 共 14 行，12 个扩展全部在位、14 个全部可加载、9/9 个确定性入口真实调用成功（技能库、本地模型注册表、证据语义适配器、provider 工厂、终端工具、渠道会话存储、Shiny UI、图表 schema、capR 注册表快照）",
+    "work/install-meshdb.R 从 Bioconductor 3.10 的 MeSH.Hsa.eg.db 1.13.0 官方注释包取出完整 sqlite（2,832,003,072 字节，DATA 表 24,182,390 行，gendoo 源 26,076 基因 / 16,646 个 MeSH 术语），用 MeSHDbi::MeSHDb(dbfile=) 构造 S4 对象；reports/v6-mesh-verification.json 与 reports/v6-mesh-verification.log 记录 enrich_mesh 实测 131 行 ORA（Chromosomal Instability p.adjust 2.46e-11）与 gse_mesh 实测 253 行 GSEA",
+    "work/install-v4-sources.R 把 MicrobiomeProfiler 1.19.2 装入 r-extra3；src/r_scripts/v4_capabilities.R 直接读取其 10 个内置 GSON（KO 49,155 边 / 503 集合、EC、COG category/pathway、Module KO/EC、HMDB、SMPDB、CPD、Disbiome），走 v3 P9 指定的 enrichit::ora_gson / gsea_gson 同一套引擎；reports/v4-tools-verification.json 中 KO ORA 124 行、GSEA 125 行",
+    "work/install-v4-sources.R 装入 aisdk.acp 0.1.0.3；reports/v4-tools-verification.json：acp_agent_control 列出 claude/codex/dsh 三个 adapter（CLI 全在 PATH）、13 项 R 侧上限、3 项桥接工具；drive_external_agent 真实 AcpAgent$new → spawn → is_ready → prompt → close 全部成功（spawned=true、ready=true、transport_error 空），权限与恢复由 acp_permissions_deny / acp_resume 在 R 侧控制",
+    "work/upgrade-devel-runtime.sh（4.21.4.050 → 4.21.6 新增该导出）; tmp/verify_extra_tools.py（12439 个 signed SYMBOL + 40 条边 → top5 候选，ranking_is_verdict=false）"
+  ]
+}

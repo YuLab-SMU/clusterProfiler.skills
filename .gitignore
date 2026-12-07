@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 r-runtime/renv/library/
+r-runtime-devel/
+r-extras/
+r-extra2/
+r-extra3/
